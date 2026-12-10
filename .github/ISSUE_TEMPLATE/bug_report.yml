@@ -1,0 +1,25 @@
+name: 故障或数据错误 · Bug report
+description: 报告网站故障、界面问题或计算结果偏差。
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 页面与环境
+      description: 填写页面路径、正式站或预览站，以及浏览器和设备。请移除网址中的个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 如涉及计算器，请列出所选干员、武器、等级或材料及游戏版本。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果与预期结果
+      description: 数据问题可附公开来源。附图或日志前请遮盖手机号、UID、Cookie 和验证码。
+    validations:
+      required: true
