@@ -1,5 +1,30 @@
 import { test, expect, reply, deferred, fillLogin } from './fixtures'
 
+test('profile read errors keep a working sign-in link after retrying', async ({ page }) => {
+  await page.route('**/api/user/current', (route) => route.abort('failed'))
+  await page.goto('/user')
+  await page.getByRole('button', { name: '重新加载' }).click()
+  await page.getByRole('link', { name: '登录账号' }).click()
+  await expect(page).toHaveURL('/login')
+  await expect(page.getByRole('textbox', { name: '用户名', exact: true })).toBeVisible()
+})
+
+test('a Pages preview with an unreadable session links to the main site', async ({ page }) => {
+  const preview = 'https://fixture.easonweb.pages.dev'
+  await page.route(preview + '/**', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.pathname.startsWith('/api/')) return route.abort('failed')
+    const response = await route.fetch({ url: 'http://localhost:4173' + url.pathname + url.search })
+    await route.fulfill({ response })
+  })
+  await page.goto(preview + '/user')
+  await expect(page.getByRole('link', { name: '前往正式站登录' })).toHaveAttribute(
+    'href',
+    'https://eason.246801357.xyz/login',
+  )
+  await expect(page.getByRole('button', { name: '重新加载' })).toBeVisible()
+})
+
 test('navigation intent wins even while the destination chunk is still loading', async ({
   page,
 }) => {
