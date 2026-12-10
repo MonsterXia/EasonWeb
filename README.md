@@ -4,6 +4,8 @@
 
 技术栈：Vite、Vue Router、Vue I18n、Element Plus、Axios。账号和森空岛业务由独立的 CommonServerAPI 后端提供。
 
+参与项目请参阅[贡献指南](CONTRIBUTING.md)和[社区行为准则](CODE_OF_CONDUCT.md)。报告漏洞请使用[安全政策](SECURITY.md)中的私密渠道。
+
 ## 功能与入口
 
 | 功能 | 路径 | 说明 |
