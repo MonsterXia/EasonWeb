@@ -16,11 +16,11 @@ const download = (url) => {
         parsed.hostname,
       ) ||
       (parsed.hostname === 'raw.githubusercontent.com' &&
-        /^\/cmyyx\/cep\/286962b95408078ca91c99dece748d74166e74b1\/public\/images\/(items|weapon|wiki\/skills|wiki\/logistics|panel-preview)\/[\w-]+\.avif$/.test(
+        /^\/cmyyx\/cep\/(?:286962b95408078ca91c99dece748d74166e74b1|8aa3fd44ac417a9234f98d5ee020f95db63d3938)\/public\/images\/(items|weapon|wiki\/skills|wiki\/logistics|panel-preview)\/[\w-]+\.avif$/.test(
           parsed.pathname,
         )) ||
       (parsed.hostname === 'data.akedata.wiki' &&
-        /^\/public\/images\/assets\/beyond\/dynamicassets\/gameplay\/ui\/sprites\/itemiconbig\/item_expcard_(2_[12]|stage2_low)\.png$/.test(
+        /^\/public\/images\/assets\/beyond\/dynamicassets\/gameplay\/ui\/sprites\/(?:itemiconbig\/(?:item_expcard_(?:2_[12]|stage2_low)|item_weapon_expcard_(?:low|mid))|attributeicon\/icon_attribute_wisd_will)\.png$/.test(
           parsed.pathname,
         ))
     )

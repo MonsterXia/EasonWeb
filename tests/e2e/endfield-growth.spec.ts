@@ -340,7 +340,7 @@ for (const theme of ['light', 'dark']) {
     await professions.nth(1).click()
     const choices = dialog.locator('.entity-choice')
     expect((await choices.locator('.choice-name').allTextContents()).sort()).toEqual(
-      (english ? ['Ardelia', 'Gilberta', 'Xaihi'] : ['艾尔黛拉', '洁尔佩塔', '赛希']).sort(),
+      (english ? ['Ardelia', 'Gilberta', 'Si', 'Xaihi'] : ['艾尔黛拉', '洁尔佩塔', '祀', '赛希']).sort(),
     )
     const selected = dialog.getByRole('button', {
       name: english ? 'Select Gilberta' : '选择 洁尔佩塔',
@@ -350,7 +350,7 @@ for (const theme of ['light', 'dark']) {
     await summary.click()
     await expect(panel).not.toHaveAttribute('open', '')
     await expect(summary).toContainText(english ? '5 active' : '已启用 5 项')
-    await expect(choices).toHaveCount(3)
+    await expect(choices).toHaveCount(4)
     await expect(selected).toHaveAttribute('aria-pressed', 'true')
     await page.screenshot({ path: testInfo.outputPath('operator-filters-collapsed.png') })
     await summary.click()
@@ -507,12 +507,13 @@ for (const language of ['zh-CN', 'en'])
       await page.goto(growthPath)
       await page.getByRole('button', { name: /^(添加目标|Add targets)$/, exact: true }).click()
       const dialog = page.getByRole('dialog')
-      await dialog.getByRole('searchbox').fill('Gilberta')
+      await dialog.getByRole('searchbox').fill(language === 'en' ? 'Kay' : '小刻')
       await dialog.locator('.entity-choice').click()
       await dialog.locator('.selection-footer button').click()
       await page.locator('.plan-presets button').last().click()
       await page.locator('.calculate-bar button').click()
       await expect(page.locator('.resource-table')).toBeVisible()
+      await expect(page.locator('[data-material="item_char_skill_specialize_6"]')).toContainText('116')
       if (testInfo.project.name === 'mobile')
         await page.setViewportSize({ width: 320, height: 850 })
       const header = page.locator('.plan-heading').first()

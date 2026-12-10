@@ -19,7 +19,7 @@ for (const language of ['zh-CN', 'en']) {
     })
     const cards = page.locator('.selected-weapons .selected-weapon')
     const dropdown = page.locator(`#${await input.getAttribute('aria-controls')}`)
-    const weapon = '赫拉芬格'
+    const weapon = '甜美交易'
     const secondWeapon = '淬火者'
     await expect(add).toBeDisabled()
     await input.click()

@@ -1,95 +1,282 @@
 {
-  "checkedAt": "2026-10-04",
-  "gameVersion": "雪凇幽梦",
-  "weaponCount": 80,
-  "regionCount": 12,
-  "officialReleaseNotes": "https://endfield.hypergryph.com/news/2653",
+  "checkedAt": "2026-12-11",
+  "gameVersion": "穿越甚大蘑境与你相逢",
+  "weaponCount": 86,
+  "regionCount": 14,
+  "officialReleaseNotes": "https://endfield.hypergryph.com/news/5979",
   "sources": [
     {
       "repository": "Arknights-yituliu/ef-frontend-v1",
-      "revision": "f4fff8e4cf3c00733942cacd5fbb12a07b514e68",
-      "committedAt": "2026-09-30T09:44:31Z",
+      "revision": "587a9caa3b064de0fdae8e45e11ea3040ef58eb9",
+      "committedAt": "2026-12-06T09:40:10Z",
       "files": [
         {
           "path": "custom/core/weapons.json",
-          "sha256": "6ad26412b1fb63e5b42896189d7172e9bf314ab341e412045c9b2a9c0dcaa7c5"
+          "sha256": "adee34adc1aa38770a53726d5dc2e60a2ca77dac3ea79b60dc9f36f6b17246c5"
         },
         {
           "path": "custom/core/energyAlluviums.json",
-          "sha256": "b07ee71f75d88bfb3b0963c77be2534742a3dce1a103712aa00114987d93ebd5"
+          "sha256": "38810eb06226c8e4f373107944bfe631ebdabad0f7e00a315e2bcdf42c85511f"
         },
         {
           "path": "custom/core/items.json",
-          "sha256": "20599489e8cc0ae8a70721ea6e26b88daa30998c11aae31d81d8371a77c8f465"
+          "sha256": "171fdc3764d91d0a9aaaae0eae8173a1c81617cdd783b1de47631abe141af483"
         },
         {
           "path": "i18n/locales/zh-CN-weapons.json",
-          "sha256": "a15c89292cc9faa911622acecc905062eaf319c64eac162dbb8581455205ddf3"
+          "sha256": "f8e99843fa32819b7c5edfe98c9d8e60236bf802005f31a6662093d78a58b630"
         }
       ]
     },
     {
       "repository": "cmyyx/cep",
-      "revision": "286962b95408078ca91c99dece748d74166e74b1",
-      "committedAt": "2026-09-29T10:32:37Z",
+      "revision": "8aa3fd44ac417a9234f98d5ee020f95db63d3938",
+      "committedAt": "2026-12-07T14:57:36+08:00",
       "files": [
         {
           "path": "src/data/weapons.ts",
-          "sha256": "5e03f1c87ad2b56fc3741ef7d6ac8313187c81a3cf281fc3925b628c4f65a299"
+          "sha256": "11ffe7e88ff46e7edda361a6312e883488764d82dedfa1b5dc9d494567f2e516"
         },
         {
           "path": "src/data/dungeons.ts",
-          "sha256": "6767a5c2d2ac7a5f9fdd69f4916499626ca59a4f11797be4b86fb4c5d199ee69"
+          "sha256": "1697fca4730bbaa929fd63c64ba03f29d38d9457a2dc80ae89dc067689d0ef14"
         },
         {
           "path": "src/generated/i18n/wikiData/zh-CN.json",
-          "sha256": "6d4b3244d4b874ad594d993b7f8a2645bfdaab5991b936ca018ef7f21f063195"
+          "sha256": "1cb62dc19b8524d94b350ed9a5577da22785e229cc6007eeb1f339fc672f1374"
         }
       ]
     }
   ],
   "growth": {
-    "gameVersion": "1.5",
-    "checkedAt": "2026-10-05",
-    "source": "https://github.com/cmyyx/cep/tree/286962b95408078ca91c99dece748d74166e74b1/src/generated",
-    "upstreamCommit": "286962b95408078ca91c99dece748d74166e74b1",
+    "gameVersion": "1.7",
+    "checkedAt": "2026-12-11",
+    "source": "https://github.com/cmyyx/cep/tree/8aa3fd44ac417a9234f98d5ee020f95db63d3938/src/generated",
+    "upstreamCommit": "8aa3fd44ac417a9234f98d5ee020f95db63d3938",
     "officialReference": "https://game.skland.com/tools/endfield/cost-calculator",
     "officialRules": "https://assets.skland.com/_static_assets/game-tools/locales/zh_Hans.json",
     "notes": "Factual game costs and names only. No CEP UI or calculation code. Character promotion boundaries follow level-table breakthrough rows (20/40/60/80); include equipment adaptation. Exp materials use 10000 EXP each, split at level 60. No authenticated official cost comparison.",
     "visualMetadata": {
-      "url": "https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/CharGrowthTable.json",
-      "sha256": "8a6bad97c01bf74243f64e5acd4412fdf03946aa0309fdf5f1ffdbf749a81202",
-      "checkedAt": "2026-10-06"
+      "url": "https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/CharGrowthTable.json",
+      "sha256": "c805d19db5f33c64ea40449c00161198495d4c6efd7706fc59223f1a44f5c9c0",
+      "checkedAt": "2026-12-11"
     },
     "originalDataSha256": "d924c3afad4cdbaefcf92acdd1cf2e3e6334c9767173086c008eeda58b852ba7",
-    "originalExperienceDataSha256": "77baa5c3142920e1bf44aebef6496a3d04d8962578cdfa551fda5d80c43f36e0"
+    "originalExperienceDataSha256": "77baa5c3142920e1bf44aebef6496a3d04d8962578cdfa551fda5d80c43f36e0",
+    "files": [
+      {
+        "path": "src/generated/data/planner.ts",
+        "sha256": "f5696e6cee7d8cbca9e869207af6df8c4de06df11a71963181f73786ae0aa928"
+      },
+      {
+        "path": "public/images/characters/sources.json",
+        "sha256": "51ec5dd81d5e983c09527766ed46acd053bd787767fbd83983e08a9bf18a2c49"
+      },
+      {
+        "path": "src/generated/data/wiki/enums.json",
+        "sha256": "8be07b6125195d77437d5eee5af90a963065263b0d15dce5b6197ba23bacb351"
+      },
+      {
+        "path": "src/generated/data/wiki/weapons.ts",
+        "sha256": "d8282fd743f8bd44ac3f1de0301fbfbc72b0afba4e84e8a4f8c7f79afc48864e"
+      },
+      {
+        "path": "src/generated/data/wiki/characters.ts",
+        "sha256": "fa260ba548b886d5a82c616c807df2ea318c5641ef2af181aa4ab5bb6b66f482"
+      },
+      {
+        "path": "src/generated/i18n/characters/zh-CN.json",
+        "sha256": "ccca161fb8501ec5e64f6a00044c59a9d02976ea72b32c657f1e81036db65b05"
+      },
+      {
+        "path": "src/generated/i18n/characters/en.json",
+        "sha256": "a097b485ad65208bee72be5a61dec8ef9cc5906c673a69521bdd2dfedcf22b44"
+      },
+      {
+        "path": "src/generated/i18n/weapons/zh-CN.json",
+        "sha256": "f2155be1aea76a605bc242eda05be893f8022b322502a45033074cbd0b81d0cf"
+      },
+      {
+        "path": "src/generated/i18n/weapons/en.json",
+        "sha256": "5246e693ebcec5e312b9852a909b592c352bc19bfedcd3b448d69a6d41ee2e9e"
+      },
+      {
+        "path": "src/generated/i18n/wikiData/zh-CN.json",
+        "sha256": "1cb62dc19b8524d94b350ed9a5577da22785e229cc6007eeb1f339fc672f1374"
+      },
+      {
+        "path": "src/generated/i18n/wikiData/en.json",
+        "sha256": "07140925220e66ef4f57ca1c1cfb8718dc6e5f8002eeddb583793ef1726ae4d9"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_9000_endmin.json",
+        "sha256": "3bf6b978c0dc67f4393960324d08081d9b2f3f307c33ce0e187489e51b850745"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0004_pelica.json",
+        "sha256": "80625a1096cef1ea32d120fafe25d537e9dd566bc8ecd84c3c9f405a1bc80b91"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0005_chen.json",
+        "sha256": "edf7d3ed274b59e2f59e0092dcaa271289d98d2bb2400879555a7bed4a884b3b"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0006_wolfgd.json",
+        "sha256": "e4b5d8e505078d84423a00c891896538867da0a534f69a4c06d699235016c9cc"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0007_ikut.json",
+        "sha256": "56f640f31c70662098bc26bfe6fb021573126684aa6fdc49b93a61578f4e70cc"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0009_azrila.json",
+        "sha256": "b292e6a897230bb5bc57e13e9b112ad1e6fee0b93718303a0edcaf5176060916"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0011_seraph.json",
+        "sha256": "a40d37e3bee518d3683da5c4abf0f83a16465450e00649351c7a918af640c66e"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0012_avywen.json",
+        "sha256": "595c049a7243dfa27278928f7d3e2db19d87df81f34faaeb3fd0e2e6e4f8dcaa"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0013_aglina.json",
+        "sha256": "d9cb48aaf398f223c4077b6aa1288f83a9261adfca839a778c9ee586b09f5df1"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0014_aurora.json",
+        "sha256": "e73cfc6305abcbeab597c581b21fd3d6501b749c0af4619807053edec5517489"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0015_lifeng.json",
+        "sha256": "fc5a2356e4fe9fe0a97d12059ddb1f6a5daef9aadbb55da2ae09465da8810bc8"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0016_laevat.json",
+        "sha256": "a8786f8a51af90dedae9645fbc50dda084a3931589eebae1947e3d58b7f86401"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0017_yvonne.json",
+        "sha256": "c14e8f00af013b2e5eb4cb2bb70939c9053d68e525246393944b942b92e5eff3"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0018_dapan.json",
+        "sha256": "f22162ef18f4a2248912dc01c00ba034c96a6be3b0c47a7cf3e2dc8c7ae0a482"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0019_karin.json",
+        "sha256": "736faccf3940e9aaf8eadb902b6ec4ce660ca24aa1a01a8e9143e663b494d752"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0020_meurs.json",
+        "sha256": "6b7eaf436556fe0fecb3cb584539375f1eed480254509ed1d8d0b6a683e216d3"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0021_whiten.json",
+        "sha256": "ddc5db0d86b9b868b3a1836841b18001d4cf74eb9dd22a05b8c1e1ea8c76eb80"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0022_bounda.json",
+        "sha256": "fe45ce419054a37b758c6407ae8e5501062444d50f37b66dce99e22f00196af2"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0023_antal.json",
+        "sha256": "d997e74e5862a37265017fd92a013f6701eb2cebac92c2917ce5e99175091dd8"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0024_deepfin.json",
+        "sha256": "8fe62700af6cb0bcc7e36ca95d5f2104757f1fadb2bdcdf27f08209b2e9419a7"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0025_ardelia.json",
+        "sha256": "ef21ea4fe63fd000c934b73be65df38641e073a513b4e3696ee0cf9a6cfb188b"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0026_lastrite.json",
+        "sha256": "8fe66e57cbb1caf7a2e949a7428737320ba46f453df4198e4edb4363be334f75"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0029_pograni.json",
+        "sha256": "aaa0a48ebfbe81f187e3b6d223016d998aa95a8988e16a4c1a28a276ce78ff1b"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0027_tangtang.json",
+        "sha256": "c39f313863d4dc3c0260e499d0c97bb98395e6b283dab2fea97c51795ec8bcaf"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0028_wulfa.json",
+        "sha256": "2a0905f0a5b6398044c7ccc786d6d2089e8ad3afac5d04b327817511f6d83f75"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0030_zhuangfy.json",
+        "sha256": "ef289ba8e81514f3d098e3c82c25875367115a87a53cd4db1ea9a253d7e94ef9"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0031_mifu.json",
+        "sha256": "b5564d565c706f77d025f6f41a9cb50a6cf4b6834131d4d04988265f1b36c27b"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0032_lizhiyan.json",
+        "sha256": "524203a8d22a284edbcf0616f7f347df2117c3b7d0370844b1cbefc5865158b0"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0033_camille.json",
+        "sha256": "e9f789a2949cc40585ce639b283f56386c07ecc0f6e78813457f46b9e8bd2efb"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0034_typhoea.json",
+        "sha256": "d9f530a1039adedf5fd2c803ab651561354f6696f7010e54adb3017e359785a5"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0038_purrche.json",
+        "sha256": "af80c28c6ff0459453c565079cb20c9f6a6b4238c128044881f13005f8915c18"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0035_liino.json",
+        "sha256": "e92aa74a82d7338ce71a0b8a84f8ac948dbc6db6bc55bff24348485168ce5e40"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0036_jsspsi.json",
+        "sha256": "ca7f1fb053575ccfe78e118fb491d921448e3324916bc9e5f3a72bafe44e7850"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0037_minghe.json",
+        "sha256": "c038c03281b639072b4d186a93ed435817468453f4e11896ff0955aced041eaa"
+      },
+      {
+        "path": "src/generated/data/wiki/characters/chr_0040_sweetpie.json",
+        "sha256": "200c523c3b06020d6b9b9ddf1816a465f32475eca95cecc98fe1ab7a6670bea6"
+      }
+    ]
   },
   "experience": {
-    "version": "1.5.3@10506507-7",
+    "version": "1.7.2@12286495-6",
     "sources": [
       {
-        "url": "https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/ExpItemDataMap.json",
-        "sha256": "5abb092a156a31ae2afaf613dc0a8b5a8b28368e77f0aa56d726c307aee99549"
+        "url": "https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/ExpItemDataMap.json",
+        "sha256": "454cc35eeff25ddc2e5c7f26009ae71392ce22866678715aa67cf2b670974d72"
       },
       {
-        "url": "https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/WeaponExpItemTable.json",
-        "sha256": "85edfec3b9f754889bd88b7939ccfc10c2790e59860c1a1457036c047085a979"
+        "url": "https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/WeaponExpItemTable.json",
+        "sha256": "fc07e5bf4b8e04312b871723a99a26cbe82e4fbe21cef7d05dc1c68572efd434"
       },
       {
-        "url": "https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/ItemTable.json",
-        "sha256": "e9294e8a1f281694dbc268d7318b04164f8fd3543ee8643684247e51366f8409"
+        "url": "https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/ItemTable.json",
+        "sha256": "89113a58933aa37420d47367caa3d25ed1d5b14fed27f756d5ab383ac539c98b"
       }
     ],
-    "officialBehavior": "https://assets.skland.com/_static_assets/game-tools/dist-BZImVwlH.js"
+    "officialBehavior": "https://assets.skland.com/_static_assets/game-tools/dist-BZImVwlH.js",
+    "checkedAt": "2026-12-11"
   },
   "catalog": {
     "file": "catalog.json",
-    "sha256": "dc4d5a800d36fe2edd3da966c91e7bafd56ad6d8a492e3791b6ef1c71456fecb",
+    "sha256": "e897127c70208af14f3b71088a071d5e7ef0ce9528b52391392a8e16261261c1",
     "consolidatedAt": "2026-10-07",
-    "characters": 32,
-    "weapons": 80,
-    "regions": 12,
-    "materials": 39,
+    "characters": 35,
+    "weapons": 86,
+    "regions": 14,
+    "materials": 40,
     "artworkManifest": "src/assets/skland/sources.json"
   }
 }

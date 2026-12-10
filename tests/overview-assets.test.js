@@ -37,13 +37,13 @@ test('overview artwork is checked in, pinned and valid PNG or AVIF, with no orph
       if (source.url.startsWith('https://data.akedata.wiki/')) {
         assert.match(
           source.url,
-          /^https:\/\/data\.akedata\.wiki\/public\/images\/assets\/beyond\/dynamicassets\/gameplay\/ui\/sprites\/itemiconbig\/item_expcard_(2_[12]|stage2_low)\.png$/,
+          /^https:\/\/data\.akedata\.wiki\/public\/images\/assets\/beyond\/dynamicassets\/gameplay\/ui\/sprites\/(?:itemiconbig\/(?:item_expcard_(?:2_[12]|stage2_low)|item_weapon_expcard_(?:low|mid))|attributeicon\/icon_attribute_wisd_will)\.png$/,
         )
         continue
       }
       assert.match(
         source.url,
-        /^https:\/\/raw\.githubusercontent\.com\/cmyyx\/cep\/286962b95408078ca91c99dece748d74166e74b1\/public\/images\/(weapon|items|wiki\/skills|wiki\/logistics|panel-preview)\/[\w-]+\.avif$/,
+        /^https:\/\/raw\.githubusercontent\.com\/cmyyx\/cep\/(?:286962b95408078ca91c99dece748d74166e74b1|8aa3fd44ac417a9234f98d5ee020f95db63d3938)\/public\/images\/(weapon|items|wiki\/skills|wiki\/logistics|panel-preview)\/[\w-]+\.avif$/,
       )
       continue
     }

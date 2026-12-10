@@ -14,18 +14,18 @@ const { recommendEssencePlan } = await vite.ssrLoadModule('/src/common/endfieldE
 const weapons = data.endfieldWeapons
 const regions = data.endfieldWeaponBaseMaterialRegion
 
-test('includes the released Snowy Dreams weapons and all twelve distinct alluviums', () => {
-  for (const name of ['寒夜幽影', '苦难的尽头', '点心时刻', '遥望', '狼之绯']) {
+test('includes the released 1.7 weapons and all fourteen distinct alluviums', () => {
+  for (const name of ['寒夜幽影', '苦难的尽头', '甜美交易', '突击流星', '唤月', '玉中身', '悠久传承', '聚合工业']) {
     assert.ok(
       weapons.some((weapon) => weapon.name === name),
       `missing weapon: ${name}`,
     )
   }
-  assert.equal(weapons.length, 80)
+  assert.equal(weapons.length, 86)
   assert.equal(new Set(weapons.map((weapon) => weapon.name)).size, weapons.length)
-  assert.equal(regions.length, 12)
+  assert.equal(regions.length, 14)
   assert.equal(new Set(regions.map((region) => region.region)).size, regions.length)
-  for (const name of ['首墩', '试验园区', '藏剑谷', '应龙关', '北部禁区', '雪松林']) {
+  for (const name of ['首墩', '试验园区', '藏剑谷', '应龙关', '北部禁区', '雪松林', '祀的画', '旧水坝']) {
     assert.ok(
       regions.some((region) => region.region === name),
       `missing region: ${name}`,
@@ -55,6 +55,8 @@ test('matches corrected and new weapon triples against real drop pools', () => {
     assert.ok(weapon, `missing weapon: ${name}`)
     return regions.filter((region) => data.weaponMatchesRegion(weapon, region)).map((r) => r.region)
   }
+  assert.ok(matching('甜美交易').includes('祀的画'))
+  assert.ok(!matching('甜美交易').includes('旧水坝'))
   assert.ok(matching('白夜新星').includes('矿脉源区'))
   assert.ok(matching('十二问').includes('源石研究园'))
   assert.ok(matching('坚城铸造者').includes('源石研究园'))

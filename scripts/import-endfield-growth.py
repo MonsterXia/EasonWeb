@@ -11,20 +11,20 @@ import sys
 root = pathlib.Path(sys.argv[1])
 visual_table_path = pathlib.Path(sys.argv[2])
 visual_table_hash = hashlib.sha256(visual_table_path.read_bytes()).hexdigest()
-if visual_table_hash != '8a6bad97c01bf74243f64e5acd4412fdf03946aa0309fdf5f1ffdbf749a81202':
+if visual_table_hash != 'c805d19db5f33c64ea40449c00161198495d4c6efd7706fc59223f1a44f5c9c0':
     raise SystemExit('Review the pinned CharGrowthTable before importing visual metadata.')
-visual_table = json.loads(visual_table_path.read_text())
+visual_table = json.loads(visual_table_path.read_text(encoding='utf-8'))
 revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
-expected = '286962b95408078ca91c99dece748d74166e74b1'
+expected = '8aa3fd44ac417a9234f98d5ee020f95db63d3938'
 if revision != expected:
     raise SystemExit('Review the upstream version and update the pinned revision before importing.')
 
 def generated(path):
-    text = (root / path).read_text()
+    text = (root / path).read_text(encoding='utf-8')
     return json.JSONDecoder().raw_decode(text.split(' = ', 1)[1].strip())[0]
 
 def load(path):
-    return json.loads((root / path).read_text())
+    return json.loads((root / path).read_text(encoding='utf-8'))
 
 data = generated('src/generated/data/planner.ts')
 translations = {lang: {category: load(f'src/generated/i18n/{category}/{lang}.json') for category in ['characters', 'weapons', 'wikiData']} for lang in ['zh-CN', 'en']}
@@ -34,10 +34,10 @@ def name(category, key):
     return {lang: translations[lang][category][key] for lang in translations}
 
 catalog_path = pathlib.Path('src/constant/game/hypergryph/endfield/catalog.json')
-catalog = json.loads(catalog_path.read_text())
+catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
 existing_weapons = {entry['id']: entry for entry in catalog['weapons']}
 
-result = {'version': '1.5', 'updatedAt': '2026-10-05', 'characters': [], 'weapons': [], 'materials': {}, 'filters': {}}
+result = {'version': '1.7', 'updatedAt': '2026-12-11', 'characters': [], 'weapons': [], 'materials': {}, 'filters': {}}
 for group in ['elements', 'professions', 'weaponTypes']:
     result['filters'][group] = {key: name('wikiData', f'enum|{group}|{key}') for key in load('src/generated/data/wiki/enums.json')[group]}
 used = set()
@@ -106,11 +106,11 @@ used.update(low_materials)
 for id in sorted(used):
     result['materials'][id] = catalog['materials'][id] if id in low_materials else {'name': name('wikiData', f'item|{id}')}
 output = catalog_path
-output.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n')
+output.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 sources_path = output.with_name('sources.json')
-metadata = json.loads(sources_path.read_text())
-metadata['growth'].update({'gameVersion': '1.5', 'checkedAt': '2026-10-05', 'source': f'https://github.com/cmyyx/cep/tree/{revision}/src/generated', 'upstreamCommit': revision})
-metadata['growth']['visualMetadata'] = {'url': 'https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/CharGrowthTable.json', 'sha256': visual_table_hash, 'checkedAt': '2026-10-06'}
+metadata = json.loads(sources_path.read_text(encoding='utf-8'))
+metadata['growth'].update({'gameVersion': '1.7', 'checkedAt': '2026-12-11', 'source': f'https://github.com/cmyyx/cep/tree/{revision}/src/generated', 'upstreamCommit': revision})
+metadata['growth']['visualMetadata'] = {'url': 'https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/CharGrowthTable.json', 'sha256': visual_table_hash, 'checkedAt': '2026-12-11'}
 metadata['catalog'].update({'sha256': hashlib.sha256(output.read_bytes()).hexdigest(), 'characters': len(result['characters']), 'weapons': len(result['weapons']), 'regions': len(result['regions']), 'materials': len(result['materials'])})
-sources_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n')
+sources_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 print(f"Imported {len(result['characters'])} operators, {len(result['weapons'])} weapons, {len(used)} materials ({output.stat().st_size} bytes); preserved shared essence data")
