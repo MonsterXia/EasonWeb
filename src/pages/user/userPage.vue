@@ -9,7 +9,6 @@ import AccountBindings from '@/components/account/AccountBindings.vue'
 import { getCurrentUserAPI, logoutAPI, type CurrentUser } from '@/common/api/user'
 
 const { t, locale } = useI18n()
-const isPagesPreview = /(^|\.)easonweb\.pages\.dev$/.test(globalThis.location?.hostname ?? '')
 let logoutMessage: ReturnType<typeof ElMessage.error> | undefined
 watch(locale, () => logoutMessage?.close())
 const user = ref<CurrentUser | null>(null)
@@ -65,19 +64,13 @@ onBeforeUnmount(() => request?.abort())
         v-else-if="failed"
         kind="error"
         :title="t('account.profile.failedTitle')"
-        :description="
-          t(isPagesPreview ? 'account.profile.previewLoginHint' : 'account.profile.failedDescription')
-        "
+        :description="t('account.profile.failedDescription')"
       >
-        <template #actions>
-          <a v-if="isPagesPreview" href="https://eason.246801357.xyz/login">
-            {{ t('account.profile.productionLogin') }} <ArrowRight />
-          </a>
-          <router-link v-else to="/login">
-            {{ t('account.profile.login') }} <ArrowRight />
-          </router-link>
-          <el-button @click="loadUser">{{ t('account.profile.reload') }}</el-button>
-        </template>
+        <template #actions
+          ><el-button type="primary" @click="loadUser">{{
+            t('account.profile.reload')
+          }}</el-button></template
+        >
       </EmptyState>
       <EmptyState
         v-else-if="!user"
