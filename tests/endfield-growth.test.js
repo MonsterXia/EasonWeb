@@ -31,8 +31,8 @@ function levelOnlyPlan(kind, id) {
   return p
 }
 test('catalog has all released entities and complete material references', () => {
-  assert.equal(growthData.characters.length, 32)
-  assert.equal(growthData.weapons.length, 80)
+  assert.equal(growthData.characters.length, 35)
+  assert.equal(growthData.weapons.length, 86)
   for (const kind of ['characters', 'weapons'])
     for (const entity of growthData[kind]) {
       const p = createPlan(kind, entity.id)

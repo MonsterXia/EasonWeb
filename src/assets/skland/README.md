@@ -71,3 +71,5 @@ npm run overview-assets:sync  # 显式重新下载固定版本并核验，再恢
 天赋阵列左侧分类标识使用官方 `controller-D45F8z-s.js` 的 `qe.ability`／`combat`／`cultivation` 原始 PNG，分别对应能力提升、战斗天赋、后勤技能。以 `ef-growth-group-{attribute,talent,logistics}` 登记固定模块、属性选择器和图片哈希；白色原图置于深灰底板，与分支名称并排，不以具体天赋图标代替分类标识。
 
 2026-10-06 养成等级确认按钮：等高线纹理使用官方 `dist-B--VuxvI.js` 通用圆形按钮引用的 `at` 原始 PNG，保存为 `ef-growth-confirm-texture.png`；清单记录模块、变量和 SHA-256。通过 alpha 遮罩适配本站主题色，保持原纹理，胶囊、内描边及圆形勾号由本站组件绘制。
+
+2026-12-11 双计算器同步至国服 1.7。新增 6 张武器、1 张专精材料、15 张技能／天赋、2 张低阶武器经验材料和黎智彦的双属性图标，替换 2 张已有武器图和 3 张低阶经验材料图。双属性图使用游戏资源索引的 `sprites/attributeicon` 路径。各项 URL 和 SHA-256 见 [sources.json](sources.json)。

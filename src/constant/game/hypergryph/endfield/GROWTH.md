@@ -1,12 +1,14 @@
 # 养成计算器数据与边界
 
-核对日期：2026-10-05（Asia/Shanghai）。统一的 `catalog.json` 中养成部分是游戏 v1.5 的离线快照，包含 32 名干员、80 把武器与 39 种养成材料（含 5 种低阶经验材料）。页面位于 `/game/hypergryph/endfield?tool=growth`，与基质计算器并列，无需登录。
+核对日期：2026-12-11（Asia/Shanghai）。统一的 `catalog.json` 中养成部分是国服 v1.7 的离线快照，包含 35 名干员、86 把武器与 40 种养成材料（含 5 种低阶经验材料）。页面位于 `/game/hypergryph/endfield?tool=growth`，与基质计算器并列，无需登录。
+
+新增材料「跃迁浆体涂片」。本次补齐武器检查单元、武器检查装置原图及新增条目的素材，更新两张已有武器图和三张低阶经验材料图。三名新增干员的官方头像已核对。黎智彦的双属性图标已按 AKEData 资源索引中的 attributeicon 路径补齐。
 
 ## 来源
 
 - 交互与预设参考[森空岛官方养成计算器](https://game.skland.com/tools/endfield/cost-calculator)。2026-10-05 的公开模块 `cost-calculator-DlHbGmGk.js` 定义基础（60/6/60）、进阶（80/9/80）、精通（90/9/90）、卓越（90/12/90）。三个数字分别为干员等级、技能等级、武器等级。
 - 官方公开[文案](https://assets.skland.com/_static_assets/game-tools/locales/zh_Hans.json) 的 `cost_calc_rules_4` 规定目标 20/40/60/80 级默认计入突破和装备适配。公开 `dist-BZImVwlH.js` 中的计算流程按干员/武器分别累计经验，再对各经验素材向上取整。
-- 数值与游戏名称来自 [CEP 固定提交的游戏数据](https://github.com/cmyyx/cep/tree/286962b95408078ca91c99dece748d74166e74b1/src/generated)：`data/planner.ts`、`data/wiki/{characters,weapons}.ts`、`i18n/{characters,weapons,wikiData}/{zh-CN,en}.json`。其维护文档将上游标为 AKEData 游戏表。仅提取等级消耗、养成材料、节点、正式名称等事实数据，未复制其程序算法或 UI。头像地址来自同提交 `public/images/characters/sources.json`，仅保留森空岛 CDN 地址，失败回退文字。
+- 数值与游戏名称来自 [CEP 固定提交的游戏数据](https://github.com/cmyyx/cep/tree/8aa3fd44ac417a9234f98d5ee020f95db63d3938/src/generated)：`data/planner.ts`、`data/wiki/{characters,weapons}.ts`、`i18n/{characters,weapons,wikiData}/{zh-CN,en}.json`。其维护文档将上游标为 AKEData 游戏表。仅提取等级消耗、养成材料、节点、正式名称等事实数据，未复制其程序算法或 UI。头像地址来自同提交 `public/images/characters/sources.json`，仅保留森空岛 CDN 地址，失败回退文字。
 - 游戏内容权利归鹰角网络及相关权利人。CEP 程序标注 AGPL-3.0，复用其程序代码时需另行遵循对应许可。
 
 `sources.json` 的 `growth` 记录固定提交、核对日期与养成来源，`catalog.sha256` 记录统一数据文件的 SHA-256。官方材料接口本次返回 401，因此**未完成登录后的官方结果逐项对照**；不将离线测试描述为官方接口验证。
@@ -44,7 +46,7 @@
 
 ## 低阶折算与图标来源
 
-`catalog.json` 的 `experienceGroups` 记录折算事实值，低阶材料名称、图标 ID 与稀有度统一存于 `materials`；`sources.json` 的 `experience` 记录版本与源文件 SHA-256。依据 [ExpItemDataMap](https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/ExpItemDataMap.json) 和 [WeaponExpItemTable](https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/WeaponExpItemTable.json)，固定游戏表版本 `1.5.3@10506507-7`（不据此升级原有等级消耗快照）：
+`catalog.json` 的 `experienceGroups` 记录折算事实值，低阶材料名称、图标 ID 与稀有度统一存于 `materials`；`sources.json` 的 `experience` 记录版本与源文件 SHA-256。依据 [ExpItemDataMap](https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/ExpItemDataMap.json) 和 [WeaponExpItemTable](https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/WeaponExpItemTable.json)，固定游戏表版本 `1.7.2@12286495-6`：
 
 | 高阶输出 | 低阶输入 | 单份经验 |
 | --- | --- | --- |
@@ -54,13 +56,13 @@
 
 三种高阶材料均为 10,000 经验。示例：49 初级＋1 中级作战记录共 10,800 经验，折合 1 高级并显示余 800；整个计划共用这 1 份库存，不能按每个目标重复扣除。余量按官方规则不抵扣不足一份的高级需求。
 
-114 张图为同一固定 CEP 提交的游戏原图 AVIF，另有 3 张低阶作战记录／认知载体原始 PNG 来自 AKEData 游戏资源镜像，按 `ItemTable.iconId` 匹配（不要用 item ID 猜图；例如高级作战记录对应 `item_expcard_2_3`）。CEP 资源管线说明原图来自 AKEData 游戏资源镜像。它们是第三方镜像提供的游戏素材，**不是本次从森空岛 CDN 获取的图**；权利仍归游戏权利人。资源级 URL、SHA-256 和事实 ID 记录于 `src/assets/skland/sources.json`，通过现有 `sync-overview-assets.mjs` 检查／重取，运行时只加载本站构建文件。保留图像原色和完整比例，失败不隐藏名称或阻止选择。
+2026-10-05 首次导入的 114 张图为当时固定 CEP 提交的游戏原图 AVIF，另有 3 张低阶作战记录／认知载体原始 PNG 来自 AKEData 游戏资源镜像，按 `ItemTable.iconId` 匹配（不要用 item ID 猜图；例如高级作战记录对应 `item_expcard_2_3`）。CEP 资源管线说明原图来自 AKEData 游戏资源镜像。它们是第三方镜像提供的游戏素材，**不是本次从森空岛 CDN 获取的图**；权利仍归游戏权利人。资源级 URL、SHA-256 和事实 ID 记录于 `src/assets/skland/sources.json`，通过现有 `sync-overview-assets.mjs` 检查／重取，运行时只加载本站构建文件。保留图像原色和完整比例，失败不隐藏名称或阻止选择。
 
 ## 技能与天赋编辑（2026-10-06）
 
 等级、技能使用紧凑的当前 → 目标行，点击打开双列滚轮；干员／武器为 1–90 级，技能 10–12 级显示三档专精标识。中央选中行高亮，上下渐隐，支持鼠标按住拖动（松开吸附且不触发误点击）、滚动、触摸滑动、点击相邻项与方向键／Home／End／PageUp／PageDown。目标不低于当前值，抬高当前值时同步抬高目标；确认才写回计划，右上关闭或 Escape 丢弃本次草稿；底部只保留通栏胶囊确定按钮（内描边、官方等高线纹理及圆形勾号），使用本站主题色。突破与装备适配默认收起。天赋摘要显示已拥有及计划解锁的图标，编辑弹窗按能力提升、战斗天赋、后勤技能分支排列，支持切换当前／目标、全选与清除计划；目标视图不能取消已拥有节点。节点仍按突破阶段限制，战斗／后勤天赋联动前置节点，能力提升独立选择。
 
-新增 179 张原始游戏技能、天赋、后勤及属性 AVIF，来自同一 CEP 固定提交的 `public/images/wiki/{skills,logistics}` 和 `public/images/panel-preview`。技能 iconId 来自 planner，天赋和属性图标映射来自固定 [CharGrowthTable](https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/CharGrowthTable.json)，后勤图标及 α/β/γ 阶段来自 wiki 角色数据。表哈希为 `8a6bad97c01bf74243f64e5acd4412fdf03946aa0309fdf5f1ffdbf749a81202`。这次仅补充视觉字段，没有更换消耗数值。黎智彦的双属性自定义图标 `icon_attribute_wisd_will` 暂无可用原图，保留文字回退。专精六边形标识参考用户截图独立绘制；节点选择使用本站主题色，未解锁后勤图标以灰度区分。
+新增 179 张原始游戏技能、天赋、后勤及属性 AVIF，来自同一 CEP 固定提交的 `public/images/wiki/{skills,logistics}` 和 `public/images/panel-preview`。技能 iconId 来自 planner，天赋和属性图标映射来自固定 [CharGrowthTable](https://data.akedata.wiki/public/1.5.3/10506507-7/TableCfg/CharGrowthTable.json)，后勤图标及 α/β/γ 阶段来自 wiki 角色数据。表哈希为 `8a6bad97c01bf74243f64e5acd4412fdf03946aa0309fdf5f1ffdbf749a81202`。这次仅补充视觉字段，没有更换消耗数值。黎智彦的双属性自定义图标 `icon_attribute_wisd_will` 于 2026-12-11 补齐原图。专精六边形标识参考用户截图独立绘制；节点选择使用本站主题色，未解锁后勤图标以灰度区分。
 
 ## 更新与验证
 

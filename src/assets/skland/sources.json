@@ -823,12 +823,12 @@
   },
   "ef-growth-wpn_funnel_0008": {
     "file": "ef-growth-wpn_funnel_0008.avif",
-    "url": "https://raw.githubusercontent.com/cmyyx/cep/286962b95408078ca91c99dece748d74166e74b1/public/images/weapon/wpn_funnel_0010.avif",
-    "sha256": "d8e80615fd5d1836cfaa699326822cd91f97c752b64bea587a885fe45819f3d6",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_funnel_0008.avif",
+    "sha256": "5cc6423af8bd78d27b274dbe7aa625e723586c12387f7a617d8c78718bec3f5a",
     "sourceKind": "game-asset-mirror",
     "gameItemId": "wpn_funnel_0008",
-    "iconId": "wpn_funnel_0010",
-    "checkedAt": "2026-10-05"
+    "iconId": "wpn_funnel_0008",
+    "checkedAt": "2026-12-11"
   },
   "ef-growth-wpn_sword_0014": {
     "file": "ef-growth-wpn_sword_0014.avif",
@@ -1102,12 +1102,12 @@
   },
   "ef-growth-wpn_funnel_0010": {
     "file": "ef-growth-wpn_funnel_0010.avif",
-    "url": "https://raw.githubusercontent.com/cmyyx/cep/286962b95408078ca91c99dece748d74166e74b1/public/images/weapon/wpn_funnel_0008.avif",
-    "sha256": "5cc6423af8bd78d27b274dbe7aa625e723586c12387f7a617d8c78718bec3f5a",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_funnel_0010.avif",
+    "sha256": "d8e80615fd5d1836cfaa699326822cd91f97c752b64bea587a885fe45819f3d6",
     "sourceKind": "game-asset-mirror",
     "gameItemId": "wpn_funnel_0010",
-    "iconId": "wpn_funnel_0008",
-    "checkedAt": "2026-10-05"
+    "iconId": "wpn_funnel_0010",
+    "checkedAt": "2026-12-11"
   },
   "ef-growth-wpn_lance_0008": {
     "file": "ef-growth-wpn_lance_0008.avif",
@@ -1823,29 +1823,29 @@
   "ef-growth-item_expcard_stage1_low": {
     "file": "ef-growth-item_expcard_stage1_low.png",
     "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/itemiconbig/item_expcard_2_1.png",
-    "sha256": "9426c26b6543f9956fd661fff18d8b05766e8bc14e5ada9be3eccfd88dcca767",
+    "sha256": "2a223a873d65ee70f13fc56229a8512c8255a5930c3c58c3485248fb2dd11b0c",
     "sourceKind": "game-asset-mirror",
     "gameItemId": "item_expcard_stage1_low",
     "iconId": "item_expcard_2_1",
-    "checkedAt": "2026-10-05"
+    "checkedAt": "2026-12-11"
   },
   "ef-growth-item_expcard_stage1_mid": {
     "file": "ef-growth-item_expcard_stage1_mid.png",
     "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/itemiconbig/item_expcard_2_2.png",
-    "sha256": "9e0a610869ae256d7910487a7ff04adb098374a4210dd55066dc0cfbb097e2f4",
+    "sha256": "06a083845556cdfcc3f19de14a86488e2500ef99bcaac9b25dbd787785c9d31d",
     "sourceKind": "game-asset-mirror",
     "gameItemId": "item_expcard_stage1_mid",
     "iconId": "item_expcard_2_2",
-    "checkedAt": "2026-10-05"
+    "checkedAt": "2026-12-11"
   },
   "ef-growth-item_expcard_stage2_low": {
     "file": "ef-growth-item_expcard_stage2_low.png",
     "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/itemiconbig/item_expcard_stage2_low.png",
-    "sha256": "4f123455d5f4472a91d4c5103d0528f11a9062cdd15d3d97bdc2c772f58658c9",
+    "sha256": "b5f32217d2656899aa2225989778f551d224dcea98943db19d88ec802103e520",
     "sourceKind": "game-asset-mirror",
     "gameItemId": "item_expcard_stage2_low",
     "iconId": "item_expcard_stage2_low",
-    "checkedAt": "2026-10-05"
+    "checkedAt": "2026-12-11"
   },
   "ef-char-profession-guard": {
     "file": "ef-char-profession-guard.png",
@@ -3352,5 +3352,214 @@
     "variable": "at",
     "sha256": "7098df3e48b7f9d91996185ac8825b54bb2e5390ec340b642d637a04ef61dc62",
     "checkedAt": "2026-10-06"
+  },
+  "ef-growth-wpn_claym_0019": {
+    "file": "ef-growth-wpn_claym_0019.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_claym_0019.avif",
+    "sha256": "ef4a11cd33327ab08c12cb75eccf55d46c499b10c85f997982802efb5f4e81eb",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_claym_0019",
+    "iconId": "wpn_claym_0019",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-wpn_claym_0018": {
+    "file": "ef-growth-wpn_claym_0018.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_claym_0018.avif",
+    "sha256": "01055e3ae026450b63bdb27d89823a5ae6c96bf7c6dd2cc0b580eda5e3806963",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_claym_0018",
+    "iconId": "wpn_claym_0018",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-wpn_sword_0025": {
+    "file": "ef-growth-wpn_sword_0025.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_sword_0025.avif",
+    "sha256": "c3ec1906b038b99daf8d8d902515bf0e7c5a00f8f0f8ae06fe5b76c698b935a2",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_sword_0025",
+    "iconId": "wpn_sword_0025",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-wpn_lance_0017": {
+    "file": "ef-growth-wpn_lance_0017.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_lance_0017.avif",
+    "sha256": "1619113ff5dd2f71ed4e0404f0224c0929817013683b8a7417ad011e2acbcb97",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_lance_0017",
+    "iconId": "wpn_lance_0017",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-wpn_lance_0018": {
+    "file": "ef-growth-wpn_lance_0018.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_lance_0018.avif",
+    "sha256": "45ffb45d677fcad2596db55ce680a745150a885bfec0768bc60c344bca915600",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_lance_0018",
+    "iconId": "wpn_lance_0018",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-wpn_sword_0024": {
+    "file": "ef-growth-wpn_sword_0024.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/weapon/wpn_sword_0024.avif",
+    "sha256": "dc16d9f8c271126e6b32b6d38d966404fa18d2dad4bde940a4902ff05b00e200",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "wpn_sword_0024",
+    "iconId": "wpn_sword_0024",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-item_char_skill_specialize_6": {
+    "file": "ef-growth-item_char_skill_specialize_6.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/items/item_char_skill_specialize_6.avif",
+    "sha256": "9099ed02d36498fc88794062dee2bb283c9f2086c631dcbfab6a9ee4181d2c74",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "item_char_skill_specialize_6",
+    "iconId": "item_char_skill_specialize_6",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-item_weapon_expcard_low": {
+    "file": "ef-growth-item_weapon_expcard_low.png",
+    "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/itemiconbig/item_weapon_expcard_low.png",
+    "sha256": "43bc7a67a3010237869e75457c7468c98ebb1f5a6516dac4847e1b58d0d67564",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "item_weapon_expcard_low",
+    "iconId": "item_weapon_expcard_low",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-item_weapon_expcard_mid": {
+    "file": "ef-growth-item_weapon_expcard_mid.png",
+    "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/itemiconbig/item_weapon_expcard_mid.png",
+    "sha256": "aca3f7f92de119f485874cd1d630ae0d600a59a5544991d79bf3bc4eb81fa060",
+    "sourceKind": "game-asset-mirror",
+    "gameItemId": "item_weapon_expcard_mid",
+    "iconId": "item_weapon_expcard_mid",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_skill_jsspsi_01": {
+    "file": "ef-growth-skill-icon_skill_jsspsi_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_skill_jsspsi_01.avif",
+    "sha256": "67f71dc278f482b2f0f91fcc09ee8ab11139bb6d2b91ded4a5f28e975baf4af1",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_skill_jsspsi_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_combo_skill_jsspsi_01": {
+    "file": "ef-growth-skill-icon_combo_skill_jsspsi_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_combo_skill_jsspsi_01.avif",
+    "sha256": "2578c891910d8cb37cbde201b585c94892fde03519681806c3b29579d948636f",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_combo_skill_jsspsi_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_ultimate_skill_jsspsi_01": {
+    "file": "ef-growth-skill-icon_ultimate_skill_jsspsi_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_ultimate_skill_jsspsi_01.avif",
+    "sha256": "612c94286a9651d3f287ff7114f01621fb6efb3ac161efc7300da611bd8666d9",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_ultimate_skill_jsspsi_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_jsspsi_01": {
+    "file": "ef-growth-skill-icon_talent_jsspsi_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_jsspsi_01.avif",
+    "sha256": "bc8eed9deba01c6897368c54ebf74fa8bf3bcde05008532eb04735f53b596d14",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_jsspsi_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_jsspsi_02": {
+    "file": "ef-growth-skill-icon_talent_jsspsi_02.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_jsspsi_02.avif",
+    "sha256": "f3b2af96fe35de2b0b491c100a91c2b8f1325b86b9c0ce25ba1e6adf4be22c77",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_jsspsi_02",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_skill_minghe_01": {
+    "file": "ef-growth-skill-icon_skill_minghe_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_skill_minghe_01.avif",
+    "sha256": "46f9f5264158471cbf5036d1edabb670957e10733031a3fb50315be9c3320f30",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_skill_minghe_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_combo_skill_minghe_01": {
+    "file": "ef-growth-skill-icon_combo_skill_minghe_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_combo_skill_minghe_01.avif",
+    "sha256": "1712e12a050585563b5c6390ddfa31818af4857b39c08bc83d45e361a6a4c1aa",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_combo_skill_minghe_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_ultimate_skill_minghe_01": {
+    "file": "ef-growth-skill-icon_ultimate_skill_minghe_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_ultimate_skill_minghe_01.avif",
+    "sha256": "eb14785cb58c626e0c3cf768a50e61b394a7b7d0131fd8f69c572076e95cae99",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_ultimate_skill_minghe_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_minghe_01": {
+    "file": "ef-growth-skill-icon_talent_minghe_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_minghe_01.avif",
+    "sha256": "6ad9dd4dbf3ba4043915460da37595f4d9f0e4870301277fe5c4fee28b03bca0",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_minghe_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_minghe_02": {
+    "file": "ef-growth-skill-icon_talent_minghe_02.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_minghe_02.avif",
+    "sha256": "4d42d916df7db483cf95777819329bb59a6134f3c1737072674af673a9625fd9",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_minghe_02",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_skill_sweetpie_01": {
+    "file": "ef-growth-skill-icon_skill_sweetpie_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_skill_sweetpie_01.avif",
+    "sha256": "abaf2234aba8f2cef13061247af75514c7bb9b0e851269867ec47071c3a0bb76",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_skill_sweetpie_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_combo_skill_sweetpie_01": {
+    "file": "ef-growth-skill-icon_combo_skill_sweetpie_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_combo_skill_sweetpie_01.avif",
+    "sha256": "401fc2ec15f35414b7a9707e2010c4fff96e6fd76222d8396d3bd7252b32a6fe",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_combo_skill_sweetpie_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_ultimate_skill_sweetpie_01": {
+    "file": "ef-growth-skill-icon_ultimate_skill_sweetpie_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_ultimate_skill_sweetpie_01.avif",
+    "sha256": "d66e8a400ee0543ffd7c49fde33c564a428ce0504f6bd2cc4edec2e59f684fe8",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_ultimate_skill_sweetpie_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_sweetpie_01": {
+    "file": "ef-growth-skill-icon_talent_sweetpie_01.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_sweetpie_01.avif",
+    "sha256": "46ea0136db86ed56fc416b645699a41da64a29695494313c5cc0923aae74259c",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_sweetpie_01",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_talent_sweetpie_02": {
+    "file": "ef-growth-skill-icon_talent_sweetpie_02.avif",
+    "url": "https://raw.githubusercontent.com/cmyyx/cep/8aa3fd44ac417a9234f98d5ee020f95db63d3938/public/images/wiki/skills/icon_talent_sweetpie_02.avif",
+    "sha256": "6b35894cc51ac0f78eac33785d1e5cf15be7955b8113967c580f0a45f6624627",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_talent_sweetpie_02",
+    "checkedAt": "2026-12-11"
+  },
+  "ef-growth-skill-icon_attribute_wisd_will": {
+    "file": "ef-growth-skill-icon_attribute_wisd_will.png",
+    "url": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/attributeicon/icon_attribute_wisd_will.png",
+    "sha256": "dcecf6a6a6abc18d1f151db2a4477c203ce4ec803dfa338ffe0d7f48a3478616",
+    "sourceKind": "game-asset-mirror",
+    "iconId": "icon_attribute_wisd_will",
+    "checkedAt": "2026-12-11"
   }
 }

@@ -1,10 +1,12 @@
 # 终末地计算器共享资源
 
-核对日期：**2026-10-04（Asia/Shanghai）**。当前快照覆盖「雪凇幽梦」版本，共 **80 把武器、12 个能量淤积点**。这些是本地事实数据；构建及用户访问时不会请求外部数据源。养成数据另保留原有 1.5 快照，经验折算保留 1.5.3@10506507-7 来源，不因合并而升级版本。
+截至 **2026-12-11**，国服「穿越甚大蘑境与你相逢」已开放的条目共 35 名干员、86 把武器和 14 个能量淤积点。两个计算器共用 40 种养成材料和三组经验折算规则。游戏表版本为 `1.7.2@12286495-6`。
+
+本次新增祀、明河、小刻，新增玉中身、悠久传承、唤月、聚合工业、甜美交易、突击流星，以及「祀的画」「旧水坝」两个淤积点。米米诺和明日之星的领取活动从 12 月 16 日开始。实装时间见[丹青渡公告](https://endfield.hypergryph.com/news/6094)和[蘑境版本公告](https://endfield.hypergryph.com/news/5979)。
 
 ## 统一入口（2026-10-07）
 
-- `catalog.json` 是唯一运行时事实数据文件：32 名干员、80 把武器、39 种材料、12 个淤积点和三组经验折算规则。
+- `catalog.json` 是唯一运行时事实数据文件：干员、武器、材料、淤积点和经验折算规则。
 - 每把武器只保存一份稳定 `id`、中英文名称、稀有度、武器类型和养成消耗；基质主／副／技能词条放在同条记录的 `essence` 中。`essenceOrder` 保留基质列表原有顺序。
 - `index.ts` 提供类型、`endfieldData`、`weaponById` 和基质数据投影。`weapons.ts` 保留原匹配契约及兼容导出，不再维护另一套事实记录。
 - 两个页面从 `src/common/endfieldResources.ts` 获取数据和素材引用。配图使用稳定武器 ID，不再用中文名连接两个数据表。图片仍共用 `src/assets/skland/` 及其 `sources.json`，不复制图片、不打包为 Base64；干员头像原有官方 CDN 来源和失败回退保持不变。
@@ -14,12 +16,12 @@
 ## 来源与范围
 
 - [官方「雪凇幽梦」版本更新说明](https://endfield.hypergryph.com/news/2653)（2026-09-02）：确认寒夜幽影、苦难的尽头、点心时刻及雪松林等已公布内容。官方公告用于核对实装范围，不提供完整的三词条和掉落池。
-- [终末地一图流](https://github.com/Arknights-yituliu/ef-frontend-v1/tree/f4fff8e4cf3c00733942cacd5fbb12a07b514e68)：`custom/core/weapons.json` 提供武器星级、类型与基质词条 ID；`custom/core/items.json` 提供国服正式名称；`custom/core/energyAlluviums.json` 提供淤积点掉落池；`i18n/locales/zh-CN-weapons.json` 提供词条与地区中文名。
-- [CEP 终末地规划器](https://github.com/cmyyx/cep/tree/286962b95408078ca91c99dece748d74166e74b1)：用 `src/data/weapons.ts` 和 `src/data/dungeons.ts` 交叉核对全部 80 把武器的三词条、12 个淤积点的附加属性与技能池；技能专名来自 `src/generated/i18n/wikiData/zh-CN.json` 的 `weapon|武器ID|skill|技能ID|name`。两个项目可能共享游戏数据来源，因此交叉一致不等于独立的游戏内验证。
+- [终末地一图流](https://github.com/Arknights-yituliu/ef-frontend-v1/tree/587a9caa3b064de0fdae8e45e11ea3040ef58eb9)：`custom/core/weapons.json` 提供武器星级、类型与基质词条 ID；`custom/core/items.json` 提供国服正式名称；`custom/core/energyAlluviums.json` 提供淤积点掉落池；`i18n/locales/zh-CN-weapons.json` 提供词条与地区中文名。
+- [CEP 终末地规划器](https://github.com/cmyyx/cep/tree/8aa3fd44ac417a9234f98d5ee020f95db63d3938)：用 `src/data/weapons.ts` 和 `src/data/dungeons.ts` 交叉核对全部 86 把武器的三词条、14 个淤积点的附加属性与技能池；技能专名来自 `src/generated/i18n/wikiData/zh-CN.json` 的 `weapon|武器ID|skill|技能ID|name`。两个项目可能共享游戏数据来源，因此交叉一致不等于独立的游戏内验证。
 
 [sources.json](sources.json) 记录固定提交、提交日期及下载文件的 SHA-256。采集的是游戏名称、属性及掉落池等事实数据，未引入上游计算器算法或组件。游戏内容权利归鹰角网络及相关权利人；上游项目分别标注 GPL-3.0、AGPL-3.0，复用其程序代码时须另行遵循对应许可。
 
-## 本次修正
+## 2026-10-04 历史修正
 
 - 新增 15 把武器：狼之绯、点心时刻、遥望、幻想苦痛、赤缨、灯火使命、曜夜的首演、镀红祝福、黄金时代、孤舟、四二式·肃阵、雾中微光、联结点、寒夜幽影、苦难的尽头。
 - 新增首墩、试验园区、藏剑谷、应龙关、北部禁区、雪松林，去除重复的源石研究园；按来源修正武陵城、清波寨的技能掉落池。

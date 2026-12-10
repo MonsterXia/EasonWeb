@@ -20,8 +20,8 @@ test('both calculators share one catalog and every essence weapon has a stable g
   assert.equal(growth.growthData, endfieldData)
   assert.equal(essence.endfieldWeapons, resources.endfieldWeapons)
   assert.equal(essence.endfieldWeaponBaseMaterialRegion, endfieldData.regions)
-  assert.equal(weaponById.size, 80)
-  assert.equal(new Set(essence.endfieldWeapons.map((weapon) => weapon.id)).size, 80)
+  assert.equal(weaponById.size, 86)
+  assert.equal(new Set(essence.endfieldWeapons.map((weapon) => weapon.id)).size, 86)
   for (const weapon of essence.endfieldWeapons) {
     const entity = weaponById.get(weapon.id)
     assert.equal(entity, growth.entityFor({ kind: 'weapons', id: weapon.id }))
@@ -37,7 +37,7 @@ test('both calculators share one catalog and every essence weapon has a stable g
   assert.equal(endfieldArt('missing-weapon'), undefined)
   assert.deepEqual(
     endfieldData.weapons.map((weapon) => weapon.essenceOrder).sort((a, b) => a - b),
-    Array.from({ length: 80 }, (_, index) => index),
+    Array.from({ length: 86 }, (_, index) => index),
   )
 })
 
