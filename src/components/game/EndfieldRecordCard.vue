@@ -26,7 +26,12 @@ const props = withDefaults(
 const { t } = useI18n()
 const { number, date } = useOverviewFormat()
 const panel = ref<'enemies' | 'mechanics' | 'team' | null>(null)
-const record = computed(() => props.challenge?.record)
+const record = computed(() => {
+  const challenge = props.challenge
+  return challenge?.isPassed === true && (challenge.record?.durationSeconds ?? 0) > 0
+    ? challenge.record
+    : null
+})
 const team = computed(() => record.value?.team ?? [])
 const slots = computed(() =>
   Array.from({ length: Math.max(4, team.value.length) }, (_, i) => team.value[i] ?? null),
@@ -112,7 +117,7 @@ const toggle = (value: typeof panel.value) => {
           >
             <OperatorAvatar
               :name="member.name || t('game.overview.unknownOperator')"
-              :src="member.avatarUrl || undefined"
+              :src="officialArtworkUrl(member.avatarUrl)"
             />
             <EndfieldPortraitBadges
               :level="member.level"

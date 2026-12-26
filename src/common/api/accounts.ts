@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios'
-import { invalidateSklandAfter } from '../sklandCache'
+import { sessionChangedAfter, withSessionLock } from '../session'
 import { i18n, tr } from '../../i18n'
 import gatewayManager from '../gatewayManager/gatewayManager'
 import { getData, postData, ACCOUNT_REQUEST_TIMEOUT } from './client'
@@ -12,7 +12,10 @@ async function post<T = null>(path: string, body?: unknown, signal?: AbortSignal
   return postData<T>(path, body, { timeout: ACCOUNT_REQUEST_TIMEOUT, signal })
 }
 export const loginAPI = (username: string, password: string, signal?: AbortSignal) =>
-  invalidateSklandAfter(post('user/login', { username, password }, signal))
+  withSessionLock(
+    () => sessionChangedAfter(post('user/login', { username, password }, signal), 'changed'),
+    signal,
+  )
 export const registerAPI = (
   data: {
     username: string
@@ -21,7 +24,8 @@ export const registerAPI = (
     registrationCode: string
   },
   signal?: AbortSignal,
-) => invalidateSklandAfter(post('user/register', data, signal))
+) =>
+  withSessionLock(() => sessionChangedAfter(post('user/register', data, signal), 'changed'), signal)
 export const usernameExistsAPI = (username: string, signal?: AbortSignal) =>
   getData<unknown>(`user/username/${encodeURIComponent(username)}/exist`, undefined, {
     signal,
@@ -38,7 +42,11 @@ export const resetPasswordAPI = (
     password: string
   },
   signal?: AbortSignal,
-) => invalidateSklandAfter(post('user/password/reset', data, signal))
+) =>
+  withSessionLock(
+    () => sessionChangedAfter(post('user/password/reset', data, signal), 'changed'),
+    signal,
+  )
 export const postLoginAPI = (email: string, password: string) =>
   post('post/admin/login', { email, password })
 export const bindPostAPI = () => post('post/admin/binding')
@@ -49,9 +57,9 @@ export const bindHypergryphAPI = (data: {
   method: 'password' | 'sms'
   password?: string
   code?: string
-}) => invalidateSklandAfter(post('game/hypergryph/account', data))
+}) => sessionChangedAfter(post('game/hypergryph/account', data), 'binding')
 export const unbindHypergryphAPI = () =>
-  invalidateSklandAfter(gateway.delete(url('game/hypergryph/account')))
+  sessionChangedAfter(gateway.delete(url('game/hypergryph/account')), 'binding')
 export interface GameAccount {
   appCode: string
   nickName: string
@@ -99,6 +107,20 @@ export const checkInAPI = (roles?: GameAccount[]) =>
       : undefined,
     { timeout: 120000 },
   ).then(parseCheckIn)
+
+export function checkInErrorMessage(error: unknown) {
+  if (isAxiosError(error)) {
+    if (
+      error.code === 'ECONNABORTED' ||
+      error.code === 'ETIMEDOUT' ||
+      error.response?.status === 408 ||
+      error.response?.status === 504
+    )
+      return tr('game.skland.attendance.errors.timeout')
+    if (!error.response) return tr('game.skland.attendance.errors.network_error')
+  }
+  return apiError(error)
+}
 
 // Server messages are external text; show a localized fallback when Chinese has no English equivalent.
 function canDisplayMessage(message: string): boolean {

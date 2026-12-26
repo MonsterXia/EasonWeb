@@ -4,6 +4,16 @@ import type { CurrentUser } from './api/user'
 
 export const SKLAND_CACHE_TTL = 5 * 60 * 1000
 export const roleKey = (game: GameAccount) => JSON.stringify([game.appCode, game.gameId, game.uid])
+export function accountKey(user: Pick<CurrentUser, 'id' | 'hypergryphAccount'>) {
+  const binding = user.hypergryphAccount
+  return JSON.stringify([
+    user.id,
+    binding?.userId,
+    binding?.phone,
+    binding?.createdAt,
+    binding?.updatedAt,
+  ])
+}
 type Loader<T> = (signal: AbortSignal) => Promise<T>
 
 function createBucket<T>(now: () => number) {
@@ -66,8 +76,7 @@ export function createSklandCache(now: () => number = Date.now) {
     overviews.clear()
   }
   function setUser(user: Pick<CurrentUser, 'id' | 'hypergryphAccount'> | null) {
-    const binding = user?.hypergryphAccount
-    const key = user && binding ? JSON.stringify([user.id, binding.phone, binding.updatedAt]) : null
+    const key = user?.hypergryphAccount ? accountKey(user) : null
     if (owner !== key) clear()
     owner = key
   }
@@ -94,9 +103,3 @@ export function createSklandCache(now: () => number = Date.now) {
   }
 }
 export const sklandCache = createSklandCache()
-
-export async function invalidateSklandAfter<T>(operation: Promise<T>): Promise<T> {
-  const result = await operation
-  sklandCache.clear()
-  return result
-}

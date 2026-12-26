@@ -44,6 +44,74 @@ function respond(data, envelope = true, status = 200) {
 }
 const invalid = (error) => error.name === 'ApiResponseError'
 
+test('denied Web Locks fall back without replaying a cancelled or failed write', async (t) => {
+  const { withBrowserLock } = await vite.ssrLoadModule('/src/common/browserLock.ts')
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  t.after(() => Object.defineProperty(globalThis, 'navigator', original))
+  const denied = new DOMException('Access denied', 'SecurityError')
+  let writes = 0
+  const submit = () => ++writes
+  const locks = {
+    async request() {
+      throw denied
+    },
+  }
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { locks } })
+  assert.equal(await withBrowserLock('test', submit), 1)
+  await assert.rejects(withBrowserLock('test', submit, AbortSignal.abort()), { name: 'AbortError' })
+  locks.request = async (_name, _options, callback) => callback()
+  await assert.rejects(
+    withBrowserLock('test', async () => {
+      submit()
+      throw denied
+    }),
+    (error) => error === denied,
+  )
+  assert.equal(writes, 2)
+})
+
+test('all nested calendar timestamps share the date range check and allow zero or null', async () => {
+  const { warEchoesFixture } = await import('./fixtures/war-echoes.js')
+  const { monolithFixture } = await import('./fixtures/endfield-development.js')
+  const warEchoes = warEchoesFixture()
+  const monolith = monolithFixture()
+  const season = warEchoes.seasons[0]
+  const week = season.weeks[0]
+  const difficulty = week.stages[0].difficulties[0]
+  const theme = monolith.themes[0]
+  for (const [row, key] of [
+    [season, 'startAt'],
+    [season, 'endAt'],
+    [week, 'startAt'],
+    [week, 'endAt'],
+    [difficulty, 'firstPassAt'],
+    [difficulty.record, 'recordedAt'],
+    [warEchoes.honors[0], 'acquiredAt'],
+    [theme, 'startAt'],
+    [theme, 'endAt'],
+    [theme.medal, 'acquiredAt'],
+  ]) {
+    const saved = row[key]
+    for (const value of [1e13, -1e13, 0, null]) {
+      row[key] = value
+      respond({ ...overview, warEchoes, monolith })
+      if (value === null || value === 0) await gameOverviewAPI(role)
+      else await assert.rejects(gameOverviewAPI(role), invalid)
+    }
+    row[key] = saved
+  }
+})
+
+test('only submitted attendance requests report an uncertain transport result', () => {
+  for (const code of ['ECONNABORTED', 'ETIMEDOUT', 'ERR_NETWORK']) {
+    const error = { isAxiosError: true, code }
+    assert.match(api.checkInErrorMessage(error), /领取结果暂未确认|claim may have completed/i)
+    assert.notEqual(api.checkInErrorMessage(error), api.apiError(error))
+  }
+  const error = { isAxiosError: true, response: { status: 403 } }
+  assert.equal(api.checkInErrorMessage(error), api.apiError(error))
+})
+
 test('malformed successful envelopes are rejected, without exposing payload contents', async () => {
   const { getData } = await vite.ssrLoadModule('/src/common/api/client.ts')
   for (const data of [null, 'private-payload', [], {}, { message: 'private-payload' }]) {

@@ -11,6 +11,8 @@
 - `index.ts` 提供类型、`endfieldData`、`weaponById` 和基质数据投影。`weapons.ts` 保留原匹配契约及兼容导出，不再维护另一套事实记录。
 - 两个页面从 `src/common/endfieldResources.ts` 获取数据和素材引用。配图使用稳定武器 ID，不再用中文名连接两个数据表。图片仍共用 `src/assets/skland/` 及其 `sources.json`，不复制图片、不打包为 Base64；干员头像原有官方 CDN 来源和失败回退保持不变。
 - `sources.json` 集中保存基质、养成和经验折算的来源；`catalog.sha256` 校验合并文件，`growth.original*Sha256` 仅记录合并前文件的历史哈希。低阶材料名称只保存在 `materials`，折算规则通过材料 ID 引用。
+- 养成导入器按 `growth.files` 校验实际读取的每个 CEP 文件的 SHA-256。准备来源时保留原始字节，避免 Git 自动转换换行。更新固定版本时同步核对提交、文件清单和成长表哈希。
+- 生产构建只打包一份内容相同的等级表。原始目录保留每个目标的完整数据，`tests/endfield-resources.test.js` 比较生产模块和原始数据的全部字段。
 - 已移除 `growth.json`、`growth-experience.json`、`growth-sources.json`，避免双份维护。养成规则及导入命令见 [GROWTH.md](GROWTH.md)。
 
 ## 来源与范围

@@ -91,25 +91,32 @@ export function normalizeTalents(plan: GrowthPlan) {
     (id) => !plan.ownedNodes.includes(id),
   )
 }
+function updateCurrentStage(plan: GrowthPlan, stage: number) {
+  const limit = entityFor(plan).equipment.length
+  const followsStage = plan.currentEquipmentStage === Math.min(plan.currentStage, limit)
+  plan.currentStage = stage
+  if (followsStage) plan.currentEquipmentStage = Math.min(stage, limit)
+}
 export function setLevel(plan: GrowthPlan, side: 'current' | 'target', value: unknown) {
   plan.preset = 'custom'
   const entity = entityFor(plan)
   if (side === 'current') {
-    plan.currentLevel = integer(value, 1, 90, plan.currentLevel)
+    const level = integer(value, 1, 90, plan.currentLevel)
+    if (level === plan.currentLevel) return
+    plan.currentLevel = level
+    updateCurrentStage(plan, stageRange(entity, level).min)
+    if (level > plan.targetLevel) plan.targetStage = stageRange(entity, level).max
     plan.targetLevel = Math.max(plan.currentLevel, plan.targetLevel)
-    plan.currentStage = stageRange(entity, plan.currentLevel).min
-    plan.currentEquipmentStage = Math.min(plan.currentStage, entity.equipment.length)
   } else {
     plan.targetLevel = integer(value, plan.currentLevel, 90, plan.targetLevel)
+    plan.targetStage = stageRange(entity, plan.targetLevel).max
   }
-  plan.targetStage = stageRange(entity, plan.targetLevel).max
   reconcile(plan)
 }
 export function setStage(plan: GrowthPlan, side: 'current' | 'target', value: unknown) {
   plan.preset = 'custom'
   if (side === 'current') {
-    plan.currentStage = integer(value, 0, 4)
-    plan.currentEquipmentStage = Math.min(plan.currentStage, entityFor(plan).equipment.length)
+    updateCurrentStage(plan, integer(value, 0, 4))
   } else plan.targetStage = integer(value, 0, 4)
   reconcile(plan)
 }

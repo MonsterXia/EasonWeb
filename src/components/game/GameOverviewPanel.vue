@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { RefreshRight, Search } from '@element-plus/icons-vue'
 import type { GameAccount } from '@/common/api/accounts'
 import type { GameOverview } from '@/common/api/gameOverview'
-import { gameServerName } from '@/common/gameServers'
+import { gameName, gameServerName } from '@/common/gameServers'
 import OperatorAvatar from './OperatorAvatar.vue'
 import EndfieldOperatorPortrait from './EndfieldOperatorPortrait.vue'
 import EndfieldOperatorFacts from './EndfieldOperatorFacts.vue'
@@ -40,7 +40,7 @@ const mainProgress = computed(() => {
   const value = props.data?.profile.mainProgress
   return props.account.appCode === 'arknights' && value === ''
     ? t('game.overview.storyCompleted')
-    : value || t('game.overview.missing')
+    : value?.trim() || t('game.overview.missing')
 })
 const search = ref(''),
   expanded = ref(false)
@@ -77,7 +77,7 @@ const visible = computed(() =>
     <header class="overview-header">
       <div>
         <p class="role-meta">
-          {{ t(account.appCode === 'endfield' ? 'game.endfieldName' : 'game.arknightsName') }}
+          {{ gameName(account.appCode, t) }}
           <span> / </span> {{ gameServerName(account, t) }}
         </p>
         <h2>{{ account.nickName }}</h2>

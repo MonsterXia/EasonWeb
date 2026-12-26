@@ -24,6 +24,65 @@ const { parseGrowthHistory, historyLifetime } = await vite.ssrLoadModule(
   '/src/common/endfieldGrowthHistory.ts',
 )
 const charId = 'chr_0013_aglina'
+
+test('editing current progress preserves independent breakthrough and equipment choices', () => {
+  for (const [index, level] of [20, 40, 60, 80].entries()) {
+    for (const [kind, id] of [
+      ['characters', charId],
+      ['weapons', 'wpn_funnel_0001'],
+    ]) {
+      const plan = levelOnlyPlan(kind, id)
+      setLevel(plan, 'target', level)
+      assert.equal(plan.targetStage, index + 1)
+      setStage(plan, 'target', index)
+      setLevel(plan, 'current', level - 1)
+      assert.equal(plan.targetStage, index)
+      setLevel(plan, 'current', level)
+      assert.deepEqual(calculatePlan(plan).total, {})
+      setLevel(plan, 'current', level + 1)
+      assert.equal(plan.targetStage, index + 1)
+      assert.equal(plan.currentStage, index + 1)
+    }
+  }
+  const plan = levelOnlyPlan('characters', charId)
+  setLevel(plan, 'target', 80)
+  setStage(plan, 'target', 3)
+  setLevel(plan, 'current', 65)
+  assert.equal(calculatePlan(plan).total.item_gold, 98610)
+  plan.currentEquipmentStage = 1
+  setLevel(plan, 'current', 66)
+  assert.equal(plan.currentEquipmentStage, 1)
+  assert.equal(plan.targetStage, 3)
+  setLevel(plan, 'current', 1)
+  assert.equal(plan.currentEquipmentStage, 0)
+  setLevel(plan, 'current', 21)
+  setLevel(plan, 'target', 22)
+  plan.currentEquipmentStage = 0
+  setLevel(plan, 'current', 22)
+  assert.equal(calculatePlan(plan).total.item_gold, 1600)
+})
+
+test('corrupt history does not synthesize levels or discard independent plans', () => {
+  const plan = createPlan('characters', charId)
+  const incomplete = { id: charId, kind: plan.kind }
+  const corrupt = { ...plan, currentLevel: { toString: 'bad' } }
+  const skill = { ...plan, skills: [{ id: plan.skills[0].id, from: {}, to: 9 }] }
+  const record = (plans, timestamp) => ({ kind: plan.kind, timestamp, plans })
+  const history = parseGrowthHistory(
+    JSON.stringify([
+      record([incomplete], 1),
+      record([plan], 2),
+      record([corrupt, skill, plan], 3),
+      record([corrupt], 4),
+    ]),
+    5,
+  )
+  assert.deepEqual(
+    history.map((row) => row.timestamp),
+    [3, 2],
+  )
+  for (const row of history) assert.deepEqual(row.plans, [plan])
+})
 function levelOnlyPlan(kind, id) {
   const p = createPlan(kind, id)
   p.skills.forEach((s) => (s.to = 1))

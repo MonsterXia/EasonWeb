@@ -9,22 +9,37 @@ import subprocess
 import sys
 
 root = pathlib.Path(sys.argv[1])
+catalog_path = pathlib.Path('src/constant/game/hypergryph/endfield/catalog.json')
+sources_path = catalog_path.with_name('sources.json')
+metadata = json.loads(sources_path.read_text(encoding='utf-8'))
+growth = metadata['growth']
+hashes = {entry['path']: entry['sha256'] for entry in growth['files']}
 visual_table_path = pathlib.Path(sys.argv[2])
-visual_table_hash = hashlib.sha256(visual_table_path.read_bytes()).hexdigest()
-if visual_table_hash != 'c805d19db5f33c64ea40449c00161198495d4c6efd7706fc59223f1a44f5c9c0':
+visual_bytes = visual_table_path.read_bytes()
+visual_table_hash = hashlib.sha256(visual_bytes).hexdigest()
+if visual_table_hash != growth['visualMetadata']['sha256'] or visual_table_hash != 'c805d19db5f33c64ea40449c00161198495d4c6efd7706fc59223f1a44f5c9c0':
     raise SystemExit('Review the pinned CharGrowthTable before importing visual metadata.')
-visual_table = json.loads(visual_table_path.read_text(encoding='utf-8'))
+visual_table = json.loads(visual_bytes)
 revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
 expected = '8aa3fd44ac417a9234f98d5ee020f95db63d3938'
-if revision != expected:
+if revision != expected or revision != growth['upstreamCommit']:
     raise SystemExit('Review the upstream version and update the pinned revision before importing.')
 
+def read_source(path):
+    # Verify exactly the bytes we parse. A pinned HEAD can still have local edits.
+    if path not in hashes:
+        raise SystemExit(f'Unlisted CEP input: {path}')
+    contents = (root / path).read_bytes()
+    if hashlib.sha256(contents).hexdigest() != hashes[path]:
+        raise SystemExit(f'CEP input differs from the reviewed SHA-256: {path}')
+    return contents.decode('utf-8')
+
 def generated(path):
-    text = (root / path).read_text(encoding='utf-8')
+    text = read_source(path)
     return json.JSONDecoder().raw_decode(text.split(' = ', 1)[1].strip())[0]
 
 def load(path):
-    return json.loads((root / path).read_text(encoding='utf-8'))
+    return json.loads(read_source(path))
 
 data = generated('src/generated/data/planner.ts')
 translations = {lang: {category: load(f'src/generated/i18n/{category}/{lang}.json') for category in ['characters', 'weapons', 'wikiData']} for lang in ['zh-CN', 'en']}
@@ -33,7 +48,6 @@ images = load('public/images/characters/sources.json')
 def name(category, key):
     return {lang: translations[lang][category][key] for lang in translations}
 
-catalog_path = pathlib.Path('src/constant/game/hypergryph/endfield/catalog.json')
 catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
 existing_weapons = {entry['id']: entry for entry in catalog['weapons']}
 
@@ -107,8 +121,6 @@ for id in sorted(used):
     result['materials'][id] = catalog['materials'][id] if id in low_materials else {'name': name('wikiData', f'item|{id}')}
 output = catalog_path
 output.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
-sources_path = output.with_name('sources.json')
-metadata = json.loads(sources_path.read_text(encoding='utf-8'))
 metadata['growth'].update({'gameVersion': '1.7', 'checkedAt': '2026-12-11', 'source': f'https://github.com/cmyyx/cep/tree/{revision}/src/generated', 'upstreamCommit': revision})
 metadata['growth']['visualMetadata'] = {'url': 'https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/CharGrowthTable.json', 'sha256': visual_table_hash, 'checkedAt': '2026-12-11'}
 metadata['catalog'].update({'sha256': hashlib.sha256(output.read_bytes()).hexdigest(), 'characters': len(result['characters']), 'weapons': len(result['weapons']), 'regions': len(result['regions']), 'materials': len(result['materials'])})

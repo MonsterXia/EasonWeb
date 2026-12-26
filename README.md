@@ -136,13 +136,15 @@ tests/                          Node 回归、合成数据与 E2E
 
 CommonServerAPI 在独立仓库运行，前端通过 `src/common/api/` 和共享请求层访问。会话使用 Cookie，密码和第三方 token 不写入浏览器持久存储；用户中心目前只展示鹰角账号管理，Post 管理员接口封装仍保留但无 UI 入口。
 
-森空岛角色列表与概览按用户和绑定身份隔离，在标签页内存中缓存 5 分钟，并复用进行中的请求。退出、登录或绑定变化成功后清理缓存；刷新浏览器会清空缓存。页面切换或取消等待会忽略过期响应，但不代表已到达后端的操作回滚。
+森空岛角色列表与概览按用户和绑定身份隔离，在标签页内存中缓存 5 分钟，并复用进行中的请求。登录、退出或绑定变化成功后，同源标签页只交换失效通知，清除旧资料和待确认操作。发送鹰角短信、绑定、解绑、签到和退出前会重新读取当前用户，账号或绑定已变更时停止提交。浏览器支持 Web Locks 时，这些操作与站内登录会按顺序执行。前端无法撤回已到达后端的操作，也无法为站外会话变化提供服务端原子校验。
 
 接口边界保留有效的零值与 null，并区分未登录、账号权限、上游故障、限流、网络失败与异常响应。具体契约见 [API 说明](.agents/skills/easonweb-development/references/api-contracts.md)，签到语义见 [签到反馈](.agents/skills/skland-frontend/references/check-in.md)。
 
 ## Cloudflare Pages 构建与部署
 
-项目已有 Cloudflare Pages Git 集成发布流程。代码推送可能触发预览或生产部署，具体分支规则和环境变量需在发布时核对。仓库不附带 GitHub Actions 工作流；不能根据 Cloudflare 部署成功推断单元测试或 E2E 已执行。
+项目已有 Cloudflare Pages Git 集成发布流程。代码推送可能触发预览或生产部署，具体分支规则和环境变量需在发布时核对。
+
+[GitHub Actions CI](.github/workflows/ci.yml) 在推送到 `main`、面向 `main` 的拉取请求和手动触发时运行。流程包含 Node 测试、素材校验、类型检查、生产构建，以及桌面与手机的导航、认证、基质选择冒烟测试。全量浏览器回归需另行运行 `npm run test:e2e`。发布时分别核对 CI 和 Cloudflare 部署结果。
 
 构建使用 Node.js 24、`npm run build`，产物目录为 `dist/`；这个命令包含类型检查与打包，不包含 `npm test` 或浏览器回归。生产 API 地址在构建时决定，不能将 E2E 的 `/api` 构建配置用于生产包。
 

@@ -51,7 +51,7 @@ test('partial failure retries only the failed role and preserves successful rewa
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   )
-  await results.screenshot({ path: `/tmp/skland-checkin-${testInfo.project.name}.png` })
+  await results.screenshot({ path: testInfo.outputPath('skland-checkin.png') })
   await expect(results.getByRole('button', { name: '重试失败角色', exact: true })).toHaveCount(0)
   await results.getByRole('button', { name: '重试此角色', exact: true }).click()
   await expect(results.getByText('新签到 1 · 已签到 1 · 失败 0')).toBeVisible()
@@ -129,7 +129,7 @@ test('English results retain long identity and diagnostics without overflow', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   )
-  await results.screenshot({ path: `/tmp/skland-checkin-en-${testInfo.project.name}.png` })
+  await results.screenshot({ path: testInfo.outputPath('skland-checkin-en.png') })
 })
 
 test('official clock skew remains retryable without suggesting a new login', async ({ page }) => {

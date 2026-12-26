@@ -5,6 +5,7 @@ import { ElIcon } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue'
 import type { RegionalDevelopment } from '@/common/api/gameOverview'
 import { developmentArt } from '@/common/overviewAssets'
+import { officialArtworkUrl } from '@/common/officialArtwork'
 import { useOverviewFormat } from '@/composables/useOverviewFormat'
 import OverviewArtwork from './OverviewArtwork.vue'
 import OverviewReveal from './OverviewReveal.vue'
@@ -56,7 +57,7 @@ const currency = (id: string) =>
                 <div v-if="item.officer" class="officer">
                   <OperatorAvatar
                     :name="item.officer.name || t('game.overview.unknownOperator')"
-                    :src="item.officer.avatarUrl || undefined"
+                    :src="officialArtworkUrl(item.officer.avatarUrl)"
                   />
                   <div>
                     <span>{{ t('game.overview.development.officer') }}</span

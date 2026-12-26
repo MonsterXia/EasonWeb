@@ -2,6 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 declare module 'vue-router' {
   interface RouteMeta {
+    authMode?: 'login' | 'register' | 'reset'
     titleKey?: string
     descriptionKey?: string
   }
@@ -9,10 +10,11 @@ declare module 'vue-router' {
 
 export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: () => import('@/pages/home/IndexPage.vue') },
-  ...(['login', 'register', 'reset-password'] as const).map((mode) => ({
+  ...(['login', 'register', 'reset-password'] as const).map((mode): RouteRecordRaw => ({
     path: `/${mode}`,
     component: () => import('@/pages/auth/AuthPage.vue'),
     meta: {
+      authMode: mode === 'reset-password' ? 'reset' : mode,
       titleKey: `account.${mode === 'reset-password' ? 'reset' : mode}`,
       descriptionKey: `account.auth.${mode === 'reset-password' ? 'reset' : mode}Description`,
     },

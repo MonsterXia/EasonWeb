@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 // @ts-expect-error Shared synthetic fixtures.
 import { gloryFixture } from '../fixtures/glory-road.js'
 for (const theme of ['light','dark']) for (const language of ['zh-CN','en']) {
-  test(`Glory Road ${theme} ${language}`, async ({page,isMobile}) => {
+  test(`Glory Road ${theme} ${language}`, async ({ page, isMobile }, testInfo) => {
     await page.addInitScript(({theme,language}) => {localStorage.setItem('eason-theme',theme);localStorage.setItem('eason-locale',language)}, {theme,language})
     const account={...role('first'),appCode:'endfield',gameId:'2'}
     const second={...account,uid:'second',nickName:'second'}
@@ -48,7 +48,7 @@ for (const theme of ['light','dark']) for (const language of ['zh-CN','en']) {
         const reveal=el.closest('.glory-details')!.parentElement!
         return el.getBoundingClientRect().bottom<=reveal.getBoundingClientRect().bottom+1
       })).toBe(true)
-      await road.screenshot({path:`/tmp/glory-${theme}-${language}-${width}.png`})
+      await road.screenshot({ path: testInfo.outputPath(`glory-${width}.png`) })
     }
     await road.locator('.reveal-button').click()
     await expect(road.locator('.glory-details')).toHaveAttribute('inert')

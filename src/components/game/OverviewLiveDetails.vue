@@ -86,10 +86,11 @@ const liveMetrics = computed(() =>
           metric.key === 'cnsLevel'
         ),
     )
-    .map((metric) => ({
-      ...metric,
-      current: metricCurrent(metric, resourceTime.value),
-    })),
+    .map((metric) =>
+      props.account.appCode === 'arknights' && ['stamina', 'drones'].includes(metric.key)
+        ? { ...metric, current: metricCurrent(metric, resourceTime.value) }
+        : metric,
+    ),
 )
 const duration = (seconds: number) => {
   const parts = durationParts(seconds)

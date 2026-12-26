@@ -2,6 +2,12 @@ import type { GameAccount } from './api/accounts'
 
 type Translate = (key: string, values?: Record<string, string>) => string
 
+export function gameName(appCode: string, t: Translate): string {
+  if (appCode === 'arknights') return t('game.arknightsName')
+  if (appCode === 'endfield') return t('game.endfieldName')
+  return appCode
+}
+
 export function gameServerName(
   game: Pick<GameAccount, 'appCode' | 'gameId' | 'serverName'>,
   t: Translate,

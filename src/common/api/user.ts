@@ -1,5 +1,7 @@
 import { isAxiosError } from 'axios'
-import { sklandCache } from '../sklandCache'
+import { accountKey, sklandCache } from '../sklandCache'
+import { invalidateSession, sessionChange, sessionChangedAfter, withSessionLock } from '../session'
+import { apiFailureKind } from './errors'
 import { getData, postData } from './client'
 import { parseCurrentUser } from './validation'
 export type { ApiResponse } from './client'
@@ -37,6 +39,31 @@ export async function getCurrentUserAPI(signal?: AbortSignal): Promise<CurrentUs
 }
 
 export async function logoutAPI(): Promise<void> {
-  await postData('user/logout')
-  sklandCache.clear()
+  await sessionChangedAfter(postData('user/logout'), 'logout')
+}
+
+/** A confirmation belongs to the identity and binding that opened it. */
+export function withVerifiedSession<T>(
+  expected: CurrentUser,
+  signal: AbortSignal,
+  submit: () => Promise<T>,
+) {
+  const generation = sessionChange.value
+  const key = accountKey(expected)
+  const stale = () => signal.aborted || generation !== sessionChange.value
+  return withSessionLock(async () => {
+    if (stale()) return
+    const current = await getCurrentUserAPI(signal)
+    if (stale()) return
+    if (!current || accountKey(current) !== key) {
+      invalidateSession(current ? 'changed' : 'expired')
+      return
+    }
+    try {
+      return await submit()
+    } catch (error) {
+      if (!stale() && apiFailureKind(error) === 'session') invalidateSession('expired')
+      throw error
+    }
+  }, signal)
 }
