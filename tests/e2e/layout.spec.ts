@@ -1,5 +1,17 @@
 import { test, expect, reply, user, role, overview } from './fixtures'
 
+test('losing theme.js preserves navigation and a working theme control', async ({ page }) => {
+  await page.route('**/theme.js*', (route) => route.abort())
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  await expect(page.locator('.site-header')).toBeVisible()
+  await page.getByRole('button', { name: /切换主题/ }).click()
+  await page.getByRole('menuitem', { name: /深色模式/ }).click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.locator('.site-header .account-link').click()
+  await expect(page).toHaveURL('/user')
+})
+
 for (const language of ['zh-CN', 'en']) {
   for (const theme of ['light', 'dark']) {
     test(`${language} / ${theme}: responsive forms, errors and overview`, async ({

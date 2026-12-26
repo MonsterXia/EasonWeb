@@ -1,5 +1,35 @@
 import { test, expect, reply, deferred, fillLogin } from './fixtures'
 
+test('authentication follows the matched route even with mixed case or trailing slashes', async ({
+  page,
+}) => {
+  const submissions: string[] = []
+  await page.route('**/api/user/username/*/exist', (route) => reply(route, false))
+  await page.route('**/api/user/{login,register,password/reset}', (route) => {
+    submissions.push(new URL(route.request().url()).pathname)
+    return reply(route, null, 503)
+  })
+  for (const [path, title, endpoint] of [
+    ['/register/', '注册账号', 'register'],
+    ['/Register', '注册账号', 'register'],
+    ['/reset-password/', '重置密码', 'password/reset'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator('.auth-card h2')).toContainText(title)
+    await expect(page.locator('.auth-card input')).toHaveCount(5)
+    await page.getByRole('textbox', { name: '用户名', exact: true }).fill('test-explorer')
+    await page.getByRole('textbox', { name: '邮箱', exact: true }).fill('test@example.invalid')
+    await page.getByRole('textbox', { name: '邮箱验证码', exact: true }).fill('123456')
+    await page
+      .getByRole('textbox', { name: endpoint === 'register' ? '密码' : '新密码', exact: true })
+      .fill('Synthetic1!')
+    await page.getByRole('textbox', { name: '确认密码', exact: true }).fill('Synthetic1!')
+    await page.getByRole('button', { name: title, exact: true }).click()
+    await expect(page.locator('.auth-card .el-alert')).toBeVisible()
+    expect(submissions.splice(0)).toEqual(['/api/user/' + endpoint])
+  }
+})
+
 test('navigation intent wins even while the destination chunk is still loading', async ({
   page,
 }) => {

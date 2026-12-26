@@ -19,9 +19,7 @@ import { useCooldown } from '@/composables/useCooldown'
 const { t } = useI18n()
 const route = useRoute(),
   router = useRouter()
-const mode = computed(() =>
-  route.path === '/register' ? 'register' : route.path === '/reset-password' ? 'reset' : 'login',
-)
+const mode = computed(() => route.meta.authMode ?? 'login')
 const destination = computed(() => safeReturnPath(route.query.redirect))
 const title = computed(() => t(`account.${mode.value}`))
 const form = reactive({ username: '', email: '', password: '', confirm: '', code: '' })
