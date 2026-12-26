@@ -4,7 +4,7 @@ import { developmentFixture, monolithFixture } from '../fixtures/endfield-develo
 import { readFileSync } from 'node:fs'
 for (const theme of ['light', 'dark'])
   for (const language of ['zh-CN', 'en']) {
-    test(`development and monolith ${theme} ${language}`, async ({ page, isMobile }) => {
+    test(`development and monolith ${theme} ${language}`, async ({ page, isMobile }, testInfo) => {
       await page.addInitScript(
         ({ theme, language }) => {
           localStorage.setItem('eason-theme', theme)
@@ -162,7 +162,7 @@ for (const theme of ['light', 'dark'])
           .toBe(true)
         await mono.scrollIntoViewIfNeeded()
         await page.screenshot({
-          path: `/tmp/endfield-development-${theme}-${language}-${width}.png`,
+          path: testInfo.outputPath(`endfield-development-${width}.png`),
           fullPage: true,
         })
       }
