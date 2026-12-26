@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { createServer } from 'vite'
+import { build, createServer } from 'vite'
 
 const vite = await createServer({
   configFile: false,
@@ -15,6 +15,20 @@ const resources = await vite.ssrLoadModule('/src/common/endfieldResources.ts')
 const growth = await vite.ssrLoadModule('/src/common/endfieldGrowth.ts')
 const essence = await vite.ssrLoadModule('/src/constant/game/hypergryph/endfield/weapons.ts')
 const { endfieldData, weaponById, endfieldArt } = resources
+
+test('production level-table packing preserves every catalog field', async () => {
+  const result = await build({
+    logLevel: 'silent',
+    build: {
+      write: false,
+      lib: { entry: 'src/constant/game/hypergryph/endfield/index.ts', formats: ['es'] },
+    },
+  })
+  const { code } = result[0].output.find((chunk) => chunk.type === 'chunk' && chunk.isEntry)
+  const packed = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'))
+  assert.deepEqual(packed.endfieldData, endfieldData)
+  assert.deepEqual(packed.endfieldWeapons, resources.endfieldWeapons)
+})
 
 test('both calculators share one catalog and every essence weapon has a stable growth/artwork ID', () => {
   assert.equal(growth.growthData, endfieldData)

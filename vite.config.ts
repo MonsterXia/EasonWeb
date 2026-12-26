@@ -17,6 +17,31 @@ export default defineConfig(({ command, mode, isPreview }) => {
     plugins: [
       vue(),
       vueDevTools(),
+      {
+        name: 'endfield-level-tables',
+        apply: 'build',
+        enforce: 'post',
+        transform(_, id) {
+          if (!id.endsWith('/src/constant/game/hypergryph/endfield/catalog.json')) return
+          // Pack identical level tables once, without assuming future entities share a curve.
+          const data = JSON.parse(readFileSync(id, 'utf8'))
+          const tables = new Map<string, number>()
+          for (const item of [...data.characters, ...data.weapons]) {
+            const key = JSON.stringify(item.levels)
+            if (!tables.has(key)) tables.set(key, tables.size)
+            item.levels = tables.get(key)
+          }
+          return {
+            code: `const tables = [${[...tables.keys()].join(',')}]
+              const catalog = JSON.parse(${JSON.stringify(JSON.stringify(data))})
+              for (const item of [...catalog.characters, ...catalog.weapons]) {
+                item.levels = tables[item.levels]
+              }
+              export default catalog`,
+            map: null,
+          }
+        },
+      },
       remote && {
         name: 'local-production-api-guard',
         configureServer(server) {
