@@ -288,7 +288,11 @@ const cover = (s: WarEchoesSeason) => {
               {{ t(week.stages === null ? 'game.overview.missing' : 'game.overview.war.noStages') }}
             </p>
           </template>
-          <p v-else class="muted">{{ t('game.overview.war.noRotations') }}</p>
+          <p v-else class="muted">
+            {{
+              t(season?.weeks === null ? 'game.overview.missing' : 'game.overview.war.noRotations')
+            }}
+          </p>
         </div>
       </OverviewReveal>
       <button

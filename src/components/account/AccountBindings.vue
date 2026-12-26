@@ -11,12 +11,12 @@ import {
   ElRadioButton,
   ElPopconfirm,
 } from 'element-plus'
-import { computed, reactive, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef } from 'vue'
 import { ArrowRight, CloseBold } from '@element-plus/icons-vue'
 import DialogConfirmButton from '@/components/DialogConfirmButton.vue'
 import hypergryphIcon from '@/assets/brands/hypergryph.png'
 import { useI18n } from 'vue-i18n'
-import type { CurrentUser } from '@/common/api/user'
+import { withVerifiedSession, type CurrentUser } from '@/common/api/user'
 import {
   apiError,
   hypergryphSmsAPI,
@@ -25,8 +25,12 @@ import {
 } from '@/common/api/accounts'
 import { useCooldown } from '@/composables/useCooldown'
 const { t } = useI18n()
-const props = defineProps<{ user: CurrentUser }>()
-const emit = defineEmits<{ changed: [] }>()
+const props = defineProps<{ user: CurrentUser; disabled?: boolean }>()
+const verification = new AbortController()
+onBeforeUnmount(() => {
+  verification.abort()
+  clearCredentials()
+})
 const managing = ref(false)
 const maskedPhone = computed(
   () => props.user.hypergryphAccount?.phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1••••$2') ?? '',
@@ -60,20 +64,15 @@ const busy = ref(false),
 const errorMessage = computed(() => error.value?.() ?? '')
 const noticeMessage = computed(() => notice.value?.() ?? '')
 const { remaining, start } = useCooldown()
-async function operate(action: () => Promise<unknown>, refresh = true) {
-  if (busy.value) return
+async function operate(action: () => Promise<unknown>) {
+  if (busy.value || props.disabled) return
   busy.value = true
   error.value = null
   notice.value = null
   try {
-    await action()
-    notice.value = () => t('account.binding.success')
-    if (refresh) {
-      managing.value = false
-      emit('changed')
-    }
+    await withVerifiedSession(props.user, verification.signal, action)
   } catch (e) {
-    error.value = () => apiError(e)
+    if (!verification.signal.aborted) error.value = () => apiError(e)
   } finally {
     busy.value = false
     hg.password = ''
@@ -85,10 +84,13 @@ function sendSms() {
     error.value = () => t('account.binding.phoneRequired')
     return
   }
+  const phone = hg.phone
   return operate(async () => {
-    await hypergryphSmsAPI(hg.phone)
+    await hypergryphSmsAPI(phone)
+    if (verification.signal.aborted) return
+    notice.value = () => t('account.binding.success')
     start(60)
-  }, false)
+  })
 }
 function bindHg() {
   if (
@@ -98,13 +100,12 @@ function bindHg() {
     error.value = () => t('account.binding.credentialsRequired')
     return
   }
-  return operate(() =>
-    bindHypergryphAPI({
-      phone: hg.phone,
-      method: hg.method,
-      ...(hg.method === 'sms' ? { code: hg.code } : { password: hg.password }),
-    }),
-  )
+  const data = {
+    phone: hg.phone,
+    method: hg.method,
+    ...(hg.method === 'sms' ? { code: hg.code } : { password: hg.password }),
+  }
+  return operate(() => bindHypergryphAPI(data))
 }
 </script>
 <template>
@@ -126,6 +127,7 @@ function bindHg() {
       >
       <el-button
         class="manage-button"
+        :disabled="disabled"
         :aria-label="t('account.binding.manageTitle')"
         @click="openManager"
         >{{ t('account.binding.manage') }}<el-icon><ArrowRight /></el-icon

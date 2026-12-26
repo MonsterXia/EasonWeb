@@ -1,24 +1,26 @@
 <script setup lang="ts">
 import { ElCard, ElButton, ElSkeleton, ElAlert } from 'element-plus'
-import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { authLocation } from '@/router/returnPath'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { sklandCache, roleKey } from '@/common/sklandCache'
+import { invalidateSession, sessionChange } from '@/common/session'
 import CheckInResultsPanel from '@/components/game/CheckInResultsPanel.vue'
 import GameOverviewPanel from '@/components/game/GameOverviewPanel.vue'
 import { gameOverviewAPI, type GameOverview } from '@/common/api/gameOverview'
 import EmptyState from '@/components/EmptyState.vue'
 import { ArrowRight } from '@element-plus/icons-vue'
 import PageHeading from '@/components/PageHeading.vue'
-import { gameServerName } from '@/common/gameServers'
+import { gameName, gameServerName } from '@/common/gameServers'
 import { sortGameAccounts } from '@/common/gameAccountOrder'
 import { apiFailureKind, type ApiFailureKind } from '@/common/api/errors'
-import { getCurrentUserAPI, type CurrentUser } from '@/common/api/user'
+import { getCurrentUserAPI, withVerifiedSession, type CurrentUser } from '@/common/api/user'
 import {
   apiError,
   gameAccountsAPI,
   checkInAPI,
+  checkInErrorMessage,
   type GameAccount,
   type CheckInResults,
 } from '@/common/api/accounts'
@@ -36,13 +38,36 @@ const overview = shallowRef<GameOverview | null>(null)
 const detailLoading = ref(false),
   detailFailed = ref(false)
 const detailErrorKind = ref<ApiFailureKind | undefined>()
-const checkInError = shallowRef<unknown>(null)
+const sessionIssue = ref<'expired' | 'changed'>()
+const checkInError = shallowRef<{ error: unknown; submitted: boolean } | null>(null)
 const checkInMessage = computed(() =>
-  checkInError.value === null ? '' : apiError(checkInError.value),
+  !checkInError.value
+    ? ''
+    : checkInError.value.submitted
+      ? checkInErrorMessage(checkInError.value.error)
+      : apiError(checkInError.value.error),
 )
 let detailVersion = 0
 let accountRequest: AbortController | null = null
 let alive = true
+watch(
+  sessionChange,
+  (event) => {
+    accountRequest?.abort()
+    cancelDetail()
+    user.value = null
+    selected.value = null
+    games.value = []
+    results.value = null
+    loading.value = false
+    busy.value = false
+    caughtError.value = null
+    checkInError.value = null
+    sessionIssue.value =
+      event?.reason === 'logout' ? undefined : event?.reason === 'expired' ? 'expired' : 'changed'
+  },
+  { flush: 'sync' },
+)
 function cancelDetail(preserveData = false) {
   detailVersion++
   detailLoading.value = false
@@ -74,6 +99,10 @@ async function loadOverview(game = selected.value, force = false) {
     if (version === detailVersion && alive) overview.value = data
   } catch (error) {
     if (version === detailVersion && alive) {
+      if (apiFailureKind(error) === 'session') {
+        invalidateSession('expired')
+        return
+      }
       detailFailed.value = true
       detailErrorKind.value = apiFailureKind(error)
     }
@@ -83,6 +112,8 @@ async function loadOverview(game = selected.value, force = false) {
 }
 async function load(force = false) {
   if (busy.value || loading.value) return
+  accountRequest?.abort()
+  sessionIssue.value = undefined
   if (force) sklandCache.clear()
   const previous = selected.value && roleKey(selected.value)
   cancelDetail()
@@ -108,6 +139,10 @@ async function load(force = false) {
     }
   } catch (e) {
     if (!request.signal.aborted && alive) {
+      if (apiFailureKind(e) === 'session') {
+        invalidateSession('expired')
+        return
+      }
       sklandCache.clear()
       caughtError.value = e
     }
@@ -116,12 +151,25 @@ async function load(force = false) {
   }
 }
 async function checkIn(roles?: GameAccount[]) {
-  if (busy.value || loading.value || !games.value.length || error.value) return
+  if (
+    busy.value ||
+    loading.value ||
+    !games.value.length ||
+    error.value ||
+    !user.value ||
+    !accountRequest
+  )
+    return
+  const { signal } = accountRequest
+  let submitted = false
   busy.value = true
   checkInError.value = null
   try {
-    const data = await checkInAPI(roles)
-    if (alive) {
+    const data = await withVerifiedSession(user.value, signal, () => {
+      submitted = true
+      return checkInAPI(roles)
+    })
+    if (data && !signal.aborted) {
       if (roles && results.value?.results && data.results) {
         const next = new Map(results.value.results.map(item => [roleKey(item.account), item]))
         data.results.forEach(item => next.set(roleKey(item.account), item))
@@ -129,9 +177,9 @@ async function checkIn(roles?: GameAccount[]) {
       } else results.value = data
     }
   } catch (e) {
-    if (alive) checkInError.value = e
+    if (!signal.aborted) checkInError.value = { error: e, submitted }
   } finally {
-    if (alive) busy.value = false
+    if (!signal.aborted) busy.value = false
   }
 }
 onBeforeUnmount(() => {
@@ -172,7 +220,39 @@ onMounted(() => load())
       <el-skeleton v-if="loading" :rows="4" animated />
       <template v-else>
         <EmptyState
-          v-if="error && !games.length"
+          v-if="sessionIssue"
+          kind="login"
+          :title="
+            t(sessionIssue === 'expired' ? 'game.overview.failed' : 'account.profile.changed')
+          "
+          :description="
+            t(
+              sessionIssue === 'expired'
+                ? 'game.overview.errors.session'
+                : 'account.profile.verifyAgain',
+            )
+          "
+        >
+          <template #actions>
+            <router-link
+              v-if="sessionIssue === 'expired'"
+              :to="authLocation('/login', route.fullPath)"
+            >
+              {{ t('game.overview.signInAgain') }}
+            </router-link>
+            <el-button @click="load(true)">
+              {{
+                t(
+                  sessionIssue === 'expired'
+                    ? 'game.overview.refresh'
+                    : 'account.profile.refreshSession',
+                )
+              }}
+            </el-button>
+          </template>
+        </EmptyState>
+        <EmptyState
+          v-else-if="error && !games.length"
           kind="error"
           :title="t('game.skland.loadFailed')"
           :description="error"
@@ -223,9 +303,7 @@ onMounted(() => load())
               :aria-pressed="selected !== null && roleKey(selected) === roleKey(game)"
               @click="selectRole(game)"
             >
-              <span class="role-game">{{
-                t(game.appCode === 'endfield' ? 'game.endfieldName' : 'game.arknightsName')
-              }}</span>
+              <span class="role-game">{{ gameName(game.appCode, t) }}</span>
               <strong>{{ game.nickName }}</strong>
               <span>{{ gameServerName(game, t) }} · {{ game.uid }}</span>
             </button>

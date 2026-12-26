@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { ElAlert, ElButton } from 'element-plus'
 import type { CheckInResults, GameAccount } from '@/common/api/accounts'
 import { roleKey } from '@/common/sklandCache'
-import { gameServerName } from '@/common/gameServers'
+import { gameName, gameServerName } from '@/common/gameServers'
 const props = defineProps<{ report: CheckInResults; busy: boolean }>()
 const emit = defineEmits<{ retry: [roles: GameAccount[]] }>()
 const { t, locale } = useI18n()
@@ -80,13 +80,7 @@ const completedAt = computed(() =>
       >
         <div class="role-heading">
           <div class="identity">
-            <span class="game-name">{{
-              row.account.appCode === 'arknights'
-                ? t('game.arknightsName')
-                : row.account.appCode === 'endfield'
-                  ? t('game.endfieldName')
-                  : row.account.appCode
-            }}</span>
+            <span class="game-name">{{ gameName(row.account.appCode, t) }}</span>
             <h3>{{ row.account.nickName }}</h3>
             <span class="role-meta">{{
               t('game.skland.accountDetails', {

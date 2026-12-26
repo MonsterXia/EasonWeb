@@ -155,7 +155,7 @@ const warEnemy = shape({
 })
 
 const warRecord = shape({
-  recordedAt: nullable(number),
+  recordedAt: nullable(timestamp),
   durationSeconds: nullable(number),
   team: nullable(array(warMember)),
 })
@@ -165,7 +165,7 @@ const warDifficulty = shape({
   difficulty: oneOf('normal', 'hard', 'cruel'),
   name: nullable(string),
   isPassed: nullable(boolean),
-  firstPassAt: nullable(number),
+  firstPassAt: nullable(timestamp),
   plusTask: nullable(boolean),
   description: nullable(string),
   feature: nullable(string),
@@ -186,8 +186,8 @@ const warStage = shape({
 const warWeek = shape({
   id: string,
   name: nullable(string),
-  startAt: nullable(number),
-  endAt: nullable(number),
+  startAt: nullable(timestamp),
+  endAt: nullable(timestamp),
   stars: nullable(number),
   rating: nullable(string),
   stages: nullable(array(warStage)),
@@ -197,8 +197,8 @@ const warSeason = shape({
   id: string,
   name: nullable(string),
   artworkUrl: nullable(string),
-  startAt: nullable(number),
-  endAt: nullable(number),
+  startAt: nullable(timestamp),
+  endAt: nullable(timestamp),
   stars: nullable(number),
   rating: nullable(string),
   weeks: nullable(array(warWeek)),
@@ -208,7 +208,7 @@ const warHonor = shape({
   acquired: nullable(boolean),
   name: nullable(string),
   stars: nullable(number),
-  acquiredAt: nullable(number),
+  acquiredAt: nullable(timestamp),
 })
 
 const warEchoes = shape({
@@ -249,7 +249,7 @@ const monolithMedal = shape({
   plated: nullable(boolean),
   level: nullable(number),
   artworkUrl: nullable(string),
-  acquiredAt: nullable(number),
+  acquiredAt: nullable(timestamp),
 })
 const monolithStage = shape({
   id: string,
@@ -263,8 +263,8 @@ const monolithTheme = shape({
   artworkUrl: nullable(string),
   activityName: nullable(string),
   isInActivity: nullable(boolean),
-  startAt: nullable(number),
-  endAt: nullable(number),
+  startAt: nullable(timestamp),
+  endAt: nullable(timestamp),
   medal: nullable(monolithMedal),
   stages: nullable(array(monolithStage)),
 })

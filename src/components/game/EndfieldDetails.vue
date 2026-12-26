@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { DisplaySection } from '@/common/overviewSections'
 import { facilityArt } from '@/common/overviewAssets'
+import { officialArtworkUrl } from '@/common/officialArtwork'
 import { useOverviewFormat } from '@/composables/useOverviewFormat'
 import OverviewArtwork from './OverviewArtwork.vue'
 import OperatorAvatar from './OperatorAvatar.vue'
@@ -65,7 +66,7 @@ const isExploration = computed(() => props.section.key.startsWith('endfieldExplo
             >
               <OperatorAvatar
                 :name="member.name || t('game.overview.unknownOperator')"
-                :src="member.avatarUrl || undefined"
+                :src="officialArtworkUrl(member.avatarUrl)"
               />
               <span>{{ member.name || t('game.overview.unknownOperator') }}</span>
             </li>
