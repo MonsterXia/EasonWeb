@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasonWeb 浏览器验证"
+  short_description: "用 Playwright 验证 EasonWeb 桌面和手机端的用户操作，保留截图与轨迹"
+  default_prompt: "请使用 $verify-easonweb，按功能地图在桌面和手机模拟环境验证本次改动，报告通过、失败和未覆盖的路径并附上证据。"
