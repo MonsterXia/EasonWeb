@@ -16,6 +16,7 @@
 | Vue 页面、路由、认证、API、主题、国际化、本地运行和发布排查 | [easonweb-development](.agents/skills/easonweb-development/SKILL.md) |
 | 终末地基质与养成计算器的版本同步、事实数据、素材、消耗与推荐排查 | [endfield-essence-data](.agents/skills/endfield-essence-data/SKILL.md) |
 | 森空岛账号概览、角色资料、缓存、签到、头像及业务详情展示 | [skland-frontend](.agents/skills/skland-frontend/SKILL.md) |
+| 用 Playwright 验证桌面和手机端的用户操作，保留截图、无障碍快照和轨迹 | [verify-easonweb](.agents/skills/verify-easonweb/SKILL.md) |
 
 “更新终末地两个计算器到最新版本”由 `endfield-essence-data` 在一次任务中处理数据、素材、来源、导入适配和验证。不要只更新基质武器表而遗漏养成消耗；也不要把公开目录更新扩展为私人账号练度或仓库同步。
 

@@ -169,6 +169,7 @@ CommonServerAPI 在独立仓库运行，前端通过 `src/common/api/` 和共享
 | [easonweb-development](.agents/skills/easonweb-development/SKILL.md) | 页面、路由、认证、API、主题、国际化、本地运行及发布 |
 | [endfield-essence-data](.agents/skills/endfield-essence-data/SKILL.md) | 基质与养成计算器的数据、素材和统一版本同步 |
 | [skland-frontend](.agents/skills/skland-frontend/SKILL.md) | 森空岛账号概览、角色资料、缓存、签到和业务展示 |
+| [verify-easonweb](.agents/skills/verify-easonweb/SKILL.md) | 在桌面和手机模拟环境验证用户操作，保留截图、无障碍快照和轨迹 |
 
 Vue 使用 Composition API，Element Plus 组件及图标局部具名导入。格式遵循 `.oxfmtrc.json` 的单引号和无分号；页面改动兼顾中英文、明暗主题与窄屏。详细规范由 AGENTS 和相关 skill 维护，避免在多个文档重复保存同一套细则。
 
