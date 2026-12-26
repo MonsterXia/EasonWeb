@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onDeactivated, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElButton, ElDialog, ElIcon } from 'element-plus'
 import { Check, EditPen, CloseBold } from '@element-plus/icons-vue'
@@ -11,6 +11,9 @@ import GrowthUpgradeIcon from './GrowthUpgradeIcon.vue'
 const props = defineProps<{ plan: GrowthPlan }>()
 const { t, locale } = useI18n()
 const editing = ref(false)
+onDeactivated(() => {
+  editing.value = false
+})
 const side = ref<'current' | 'target'>('target')
 const entity = computed(() => entityFor(props.plan))
 const name = (value: LocalName) => value[locale.value === 'en' ? 'en' : 'zh-CN']

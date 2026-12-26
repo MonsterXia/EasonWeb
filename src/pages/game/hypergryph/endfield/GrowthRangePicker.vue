@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, onDeactivated, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElDialog, ElIcon } from 'element-plus'
 import { ArrowDown, CloseBold } from '@element-plus/icons-vue'
@@ -21,6 +21,9 @@ const from = ref(1)
 const to = ref(1)
 const currentWheel = ref<InstanceType<typeof GrowthLevelWheel>>()
 const targetWheel = ref<InstanceType<typeof GrowthLevelWheel>>()
+onDeactivated(() => {
+  opened.value = false
+})
 function open() {
   ready.value = false
   from.value = props.from
@@ -38,7 +41,8 @@ async function align() {
   ready.value = true
 }
 function confirm() {
-  emit('change', from.value, Math.max(from.value, to.value))
+  const target = Math.max(from.value, to.value)
+  if (from.value !== props.from || target !== props.to) emit('change', from.value, target)
   opened.value = false
 }
 </script>

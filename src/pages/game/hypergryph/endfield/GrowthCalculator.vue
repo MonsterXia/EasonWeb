@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, nextTick } from 'vue'
+import { computed, ref, nextTick, onDeactivated } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElButton, ElDialog, ElIcon } from 'element-plus'
 import { Plus, Delete, DataAnalysis, Check, CloseBold } from '@element-plus/icons-vue'
@@ -8,13 +8,16 @@ import EmptyState from '@/components/EmptyState.vue'
 import GrowthEntityAvatar from './GrowthEntityAvatar.vue'
 import GrowthFilterIcon from './GrowthFilterIcon.vue'
 import OverviewArtwork from '@/components/game/OverviewArtwork.vue'
-import { endfieldData, endfieldPortraitBadge, endfieldArt } from '@/common/endfieldResources'
-import GrowthPlanEditor from './GrowthPlanEditor.vue'
 import {
-  growthHistoryKey,
-  parseGrowthHistory,
-  type GrowthRecord,
-} from '@/common/endfieldGrowthHistory'
+  endfieldData,
+  endfieldPortraitBadge,
+  endfieldArt,
+  growthSource,
+  officialGrowthReference,
+} from '@/common/endfieldResources'
+import GrowthPlanEditor from './GrowthPlanEditor.vue'
+import { parseGrowthHistory, type GrowthRecord } from '@/common/endfieldGrowthHistory'
+import { useGrowthHistory } from '@/composables/useGrowthHistory'
 import {
   createPlan,
   entityFor,
@@ -55,15 +58,13 @@ const filterCount = computed(
     Number(Boolean(weaponType.value)),
 )
 const pending = ref<string[]>([])
+onDeactivated(() => {
+  selecting.value = false
+  pending.value = []
+})
 const inventory = ref<Record<string, number>>({})
 const useInventory = ref(true)
-const history = ref<GrowthRecord[]>([])
-const storageUnavailable = ref(false)
-try {
-  history.value = parseGrowthHistory(localStorage.getItem(growthHistoryKey))
-} catch {
-  storageUnavailable.value = true
-}
+const { history, storageUnavailable, updateHistory, refreshHistory } = useGrowthHistory()
 const calculated = ref<Record<GrowthKind, boolean>>({ characters: false, weapons: false })
 const resultElement = ref<HTMLElement>()
 const name = (value: LocalName) => value[locale.value === 'en' ? 'en' : 'zh-CN']
@@ -154,21 +155,27 @@ function toggleCharacterFilter(kind: 'element' | 'profession', value: string) {
       ? elements.value.filter((element) => element !== value)
       : [...elements.value, value]
 }
-function confirmSelection() {
+function setSelection(ids: string[]) {
   const existing = new Map(activePlans.value.map((p) => [p.id, p]))
+  const previous = [...existing.keys()]
+  const index = previous.indexOf(activePlan.value?.id ?? '')
+  const candidates =
+    index < 0 ? [] : [...previous.slice(index), ...previous.slice(0, index).reverse()]
+  activeIds.value[mode.value] = candidates.find((id) => ids.includes(id)) ?? ids[0] ?? ''
   plans.value = [
     ...plans.value.filter((p) => p.kind !== mode.value),
-    ...pending.value.map((id) => existing.get(id) ?? createPlan(mode.value, id)),
+    ...ids.map((id) => existing.get(id) ?? createPlan(mode.value, id)),
   ]
+}
+function confirmSelection() {
+  setSelection(pending.value)
   selecting.value = false
 }
 function remove(id: string) {
-  const index = activePlans.value.findIndex((p) => p.id === id)
-  plans.value = plans.value.filter((p) => p.kind !== mode.value || p.id !== id)
-  activeIds.value[mode.value] = (activePlans.value[index] ?? activePlans.value[index - 1])?.id ?? ''
+  setSelection(activePlans.value.map((p) => p.id).filter((key) => key !== id))
 }
 function clear() {
-  plans.value = plans.value.filter((p) => p.kind !== mode.value)
+  setSelection([])
   calculated.value[mode.value] = false
 }
 function updateInventory(id: string, event: Event) {
@@ -178,37 +185,20 @@ function updateInventory(id: string, event: Event) {
 }
 async function calculate() {
   calculated.value[mode.value] = true
-  const timestamp = Date.now()
-  history.value = parseGrowthHistory(
-    JSON.stringify([{ timestamp, kind: mode.value, plans: activePlans.value }, ...history.value]),
-    timestamp,
-  )
-  try {
-    localStorage.setItem(growthHistoryKey, JSON.stringify(history.value))
-  } catch {
-    storageUnavailable.value = true
-  }
+  await updateHistory({ timestamp: Date.now(), kind: mode.value, plans: activePlans.value })
   await nextTick()
   resultElement.value?.scrollIntoView({ block: 'nearest' })
 }
 function restore(record: GrowthRecord) {
   const valid = parseGrowthHistory(JSON.stringify([record]))[0]
   if (!valid) {
-    history.value = parseGrowthHistory(JSON.stringify(history.value))
+    refreshHistory()
     return
   }
   mode.value = valid.kind
   plans.value = [...plans.value.filter((p) => p.kind !== valid.kind), ...valid.plans]
   activeIds.value[valid.kind] = valid.plans[0]!.id
   calculated.value[valid.kind] = true
-}
-function clearHistory() {
-  history.value = []
-  try {
-    localStorage.removeItem(growthHistoryKey)
-  } catch {
-    storageUnavailable.value = true
-  }
 }
 </script>
 <template>
@@ -244,7 +234,7 @@ function clearHistory() {
           >
         </button>
       </div>
-      <el-button text @click="clearHistory">{{ t('game.growth.clearHistory') }}</el-button>
+      <el-button text @click="updateHistory()">{{ t('game.growth.clearHistory') }}</el-button>
     </details>
     <p v-if="storageUnavailable" class="helper" role="status">
       {{ t('game.growth.storageUnavailable') }}
@@ -466,15 +456,9 @@ function clearHistory() {
         }}
       </p>
       <div>
-        <a
-          href="https://game.skland.com/tools/endfield/cost-calculator"
-          target="_blank"
-          rel="noopener noreferrer"
+        <a :href="officialGrowthReference" target="_blank" rel="noopener noreferrer"
           >{{ t('game.growth.official') }} ↗</a
-        ><a
-          href="https://github.com/cmyyx/cep/tree/286962b95408078ca91c99dece748d74166e74b1/src/generated"
-          target="_blank"
-          rel="noopener noreferrer"
+        ><a :href="growthSource" target="_blank" rel="noopener noreferrer"
           >{{ t('game.growth.dataSource') }} ↗</a
         >
       </div>

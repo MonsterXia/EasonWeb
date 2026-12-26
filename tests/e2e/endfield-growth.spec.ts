@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures'
+import { readFileSync } from 'node:fs'
 
 async function chooseOption(
   page: import('@playwright/test').Page,
@@ -378,6 +379,156 @@ async function selectGilberta(page: import('@playwright/test').Page) {
   await dialog.getByRole('button', { name: '完成选择', exact: true }).click()
   return page.getByRole('article', { name: '洁尔佩塔', exact: true })
 }
+
+test.describe('growth editor regressions', () => {
+  test('preserves manual stages and does not change a preset on an unchanged skill', async ({
+    page,
+  }) => {
+    await page.goto(growthPath)
+    const plan = await selectGilberta(page)
+    await plan.getByRole('button', { name: '进阶', exact: true }).click()
+    await plan.locator('details.stage-details summary').first().click()
+    const stages = plan.locator('.progress-grid .el-select')
+    await chooseOption(page, stages.nth(1).getByRole('combobox'), '阶段 3')
+    const level = plan.locator('.level-row .growth-range-trigger').first()
+    await chooseRange(level, { from: 65 })
+    await expect(stages.nth(1)).toHaveText('阶段 3')
+    await page.getByRole('button', { name: '开始计算' }).click()
+    await expect(page.locator('[data-material="item_gold"] td').first()).toHaveText('377,810')
+    await chooseOption(page, stages.nth(2).getByRole('combobox'), '阶段 1')
+    await chooseRange(level, { from: 66 })
+    await expect(stages.nth(2)).toHaveText('阶段 1')
+    await expect(stages.nth(1)).toHaveText('阶段 3')
+    const basic = plan.getByRole('button', { name: '基础', exact: true })
+    await basic.click()
+    await chooseRange(plan.locator('.skill-grid .growth-range-trigger').first(), {})
+    await expect(basic).toHaveAttribute('aria-pressed', 'true')
+    await chooseOption(page, plan.getByLabel('配套武器', { exact: true }), '全自动骇新星')
+    await expect(
+      plan.getByRole('article').locator('.level-row .growth-range-trigger'),
+    ).toHaveAttribute('data-to', '60')
+  })
+
+  test('keeps unsaved calculations when the storage quota is full and retries on save', async ({
+    page,
+  }) => {
+    await page.goto(growthPath)
+    await selectGilberta(page)
+    await page.evaluate(() => {
+      const setItem = Storage.prototype.setItem
+      let attempts = 0
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'eason-endfield-growth-history-v1' && ++attempts <= 2)
+          throw new DOMException('Full', 'QuotaExceededError')
+        setItem.call(this, key, value)
+      }
+    })
+    const calculate = page.getByRole('button', { name: '开始计算', exact: true })
+    const warning = page.getByText('此浏览器无法保存历史记录', { exact: false })
+    const records = page.locator('.recent-list button')
+    await calculate.click()
+    await expect(warning).toBeVisible()
+    await calculate.click()
+    await expect(records).toHaveCount(2)
+    await expect(warning).toBeVisible()
+    await calculate.click()
+    await expect(warning).toHaveCount(0)
+    await page.reload()
+    await expect(records).toHaveCount(3)
+  })
+
+  test('simultaneous saves and clearing history stay consistent across tabs', async ({
+    page,
+    context,
+  }) => {
+    const other = await context.newPage()
+    await Promise.all([page.goto(growthPath), other.goto(growthPath)])
+    await selectGilberta(page)
+    await other.getByRole('button', { name: '添加目标', exact: true }).click()
+    const dialog = other.getByRole('dialog')
+    await dialog.getByRole('searchbox').fill('昼雪')
+    await dialog.getByRole('button', { name: '选择 昼雪', exact: true }).click()
+    await dialog.getByRole('button', { name: '完成选择', exact: true }).click()
+    const calculate = (tab: typeof page) =>
+      tab.getByRole('button', { name: '开始计算', exact: true }).click()
+    await Promise.all([calculate(page), calculate(other)])
+    for (const tab of [page, other]) {
+      await expect(tab.locator('.recent-list button')).toHaveCount(2)
+      await expect(tab.locator('.recent-list')).toContainText('洁尔佩塔')
+      await expect(tab.locator('.recent-list')).toContainText('昼雪')
+    }
+    await page.locator('.recent-history summary').click()
+    await page.locator('.recent-history > button').click()
+    await expect(other.locator('.recent-history')).toHaveCount(0)
+    await calculate(other)
+    await expect(page.locator('.recent-list button')).toHaveCount(1)
+    await expect(page.locator('.recent-list')).toContainText('昼雪')
+    await page.reload()
+    await expect(page.locator('.recent-list button')).toHaveCount(1)
+    await expect(page.locator('.recent-list')).not.toContainText('洁尔佩塔')
+  })
+
+  test('deselecting the active target through the picker selects its neighbor', async ({
+    page,
+  }) => {
+    await page.goto(growthPath)
+    const add = page.getByRole('button', { name: '添加目标', exact: true })
+    const dialog = page.getByRole('dialog')
+    const toggle = async (name: string) => {
+      await dialog.getByRole('searchbox').fill(name)
+      await dialog.getByRole('button', { name: '选择 ' + name, exact: true }).click()
+    }
+    await add.click()
+    for (const name of ['佩丽卡', '陈千语', '洁尔佩塔', '黎风', '昼雪']) await toggle(name)
+    await dialog.getByRole('button', { name: '完成选择' }).click()
+    await page.locator('.target-tabs button').nth(2).click()
+    await add.click()
+    await toggle('洁尔佩塔')
+    await dialog.getByRole('button', { name: '完成选择' }).click()
+    await expect(page.getByRole('article', { name: '黎风', exact: true })).toBeVisible()
+  })
+
+  test('back closes each teleported dialog and keeps committed progress only', async ({ page }) => {
+    await page.goto('/game/hypergryph/endfield')
+    const tabs = page.locator('.calculator-tabs a')
+    await tabs.last().click()
+    const plan = await selectGilberta(page)
+    const basic = plan.getByRole('button', { name: '基础', exact: true })
+    await basic.click()
+    const dialog = page.getByRole('dialog')
+    for (const trigger of [
+      page.getByRole('button', { name: '添加目标', exact: true }),
+      plan.locator('.level-row .growth-range-trigger').first(),
+      plan.locator('.skill-grid .growth-range-trigger').first(),
+      plan.getByRole('button', { name: '编辑天赋', exact: true }),
+    ]) {
+      await trigger.click()
+      await expect(dialog).toBeVisible()
+      if (await dialog.getByRole('searchbox').count()) {
+        await dialog.getByRole('searchbox').fill('昼雪')
+        await dialog.getByRole('button', { name: '选择 昼雪', exact: true }).click()
+      }
+      await page.goBack()
+      await expect(page.locator('.calculator-layout')).toBeVisible()
+      await expect(dialog).not.toBeVisible()
+      await expect(page.locator('body')).not.toHaveCSS('overflow-y', 'hidden')
+      await tabs.last().click()
+      await expect(basic).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('.target-tabs button')).toHaveCount(1)
+      await expect(dialog).not.toBeVisible()
+    }
+  })
+
+  test('the displayed source links match the reviewed manifest', async ({ page }) => {
+    const { growth } = JSON.parse(
+      readFileSync('src/constant/game/hypergryph/endfield/sources.json', 'utf8'),
+    )
+    await page.goto(growthPath)
+    const links = page.locator('.source-notes a')
+    await expect(links.first()).toHaveAttribute('href', growth.officialReference)
+    await expect(links.last()).toHaveAttribute('href', growth.source)
+  })
+})
 
 async function resetOptionalCosts(plan: import('@playwright/test').Locator) {
   const skills = plan.locator('.skill-grid .growth-range-trigger')
